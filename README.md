@@ -99,6 +99,34 @@ portal backends and launching Quickshell. If either portal still reports a failu
 journalctl --user -b -u xdg-desktop-portal-gtk.service -u xdg-desktop-portal-hyprland.service
 ```
 
+### ReGreet login screen
+
+On Fedora 44 (x86_64), `./install.sh --regreet` also installs ReGreet from
+[mystical-devil/ReGreet](https://copr.fedorainfracloud.org/coprs/mystical-devil/ReGreet/) with greetd, its Fedora
+SELinux policy, and Cage. The current display manager remains active until you switch it.
+
+- `/etc/greetd/regreet.toml` controls the dark theme, background, font and clock. If the file is
+  missing, copy [the PaletteDesk example](config/regreet/regreet.toml) from the repository:
+  `sudo install -m 644 config/regreet/regreet.toml /etc/greetd/regreet.toml`. Then edit it with
+  `sudoedit /etc/greetd/regreet.toml`. A custom GTK stylesheet goes in `/etc/greetd/regreet.css`.
+- `/etc/greetd/config.toml` tells greetd how to start the login screen. Set `command` in the existing
+  `[default_session]` section, keeping the packaged greeter account and the chosen virtual terminal.
+
+```toml
+command = "dbus-run-session cage -s -mlast -d -- regreet"
+```
+
+Preview the example config from the repository while still logged in to your desktop:
+
+```sh
+regreet --demo --logs "$XDG_RUNTIME_DIR/regreet-demo.log" --config "$PWD/config/regreet/regreet.toml"
+```
+
+To use ReGreet at the next boot, disable your current display manager and enable `greetd.service`.
+On a system using SDDM, run `sudo systemctl disable sddm.service` and `sudo systemctl enable greetd.service`,
+then reboot. To switch back from a text console (Ctrl+Alt+F3), disable `greetd.service`, enable
+`sddm.service`, and reboot.
+
 ## Install on Arch
 
 ```sh

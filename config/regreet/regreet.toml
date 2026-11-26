@@ -1,0 +1,12 @@
+[background]
+# Use an image that the greeter account can read, such as a file in /usr/share/backgrounds.
+# path = "/usr/share/backgrounds/regreet.jpg"
+fit = "Cover"
+
+[GTK]
+theme_name = "Adwaita"
+icon_theme_name = "Adwaita"
+application_prefer_dark_theme = true
+
+[widget.clock]
+format = "%H:%M · %d/%m/%Y"

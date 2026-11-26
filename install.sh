@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installer for PaletteDesk Shell on Fedora and Arch-based distributions.
 #
-#   ./install.sh [--dry-run] [--yes] [--no-packages] [--aur] [--firefox] [--wallpapers] [--help]
+#   ./install.sh [--dry-run] [--yes] [--no-packages] [--aur] [--firefox] [--wallpapers] [--regreet] [--help]
 #
 # What it does: installs packages (asks first), backs up anything it would replace,
 # copies the config into ~/.config, then generates the colors and the equalizer config.
@@ -15,7 +15,7 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP="$STATE/rice-install/backup-$STAMP"
 
-DRY=0; YES=0; PKGS=1; AUR=0; FIREFOX=0; WALLS_FETCH=0
+DRY=0; YES=0; PKGS=1; AUR=0; FIREFOX=0; WALLS_FETCH=0; REGREET=0
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
@@ -24,6 +24,7 @@ for a in "$@"; do
     --aur) AUR=1 ;;
     --firefox) FIREFOX=1 ;;
     --wallpapers) WALLS_FETCH=1 ;;
+    --regreet) REGREET=1 ;;
     -h|--help) sed -n '2,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $a (try --help)" >&2; exit 2 ;;
   esac
@@ -42,11 +43,15 @@ list() { sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$1"; }
 [ "$DRY" = 1 ] && say "dry run: nothing will be changed"
 
 # ---------------------------------------------------------------- packages
+if [ "$REGREET" = 1 ] && { [ "$PKGS" = 0 ] || [ ! -f /etc/fedora-release ]; }; then
+  warn "--regreet applies to Fedora package installation"
+fi
 if [ "$PKGS" = 1 ] && [ -f /etc/fedora-release ]; then
   command -v dnf >/dev/null || die "DNF is required for automatic installation (use --no-packages for a manual setup)"
   [ ! -e /run/ostree-booted ] || die "automatic package installation requires a DNF-based Fedora system (use --no-packages after setting up dependencies)"
   [ "$AUR" = 0 ] || warn "--aur is only available on Arch"
   say "Fedora packages: Hyprland and its utilities from lionheartp/Hyprland, Quickshell and Matugen from duxlabs/dux-repo"
+  [ "$REGREET" = 0 ] || say "Optional login screen: ReGreet from mystical-devil/ReGreet, with greetd and Cage"
   if [ "$DRY" = 1 ] || ask "enable these COPRs, update Qt 6, and install the Fedora packages?"; then
     dnf_flags=()
     [ "$YES" = 0 ] || dnf_flags=(-y)
@@ -64,6 +69,11 @@ if [ "$PKGS" = 1 ] && [ -f /etc/fedora-release ]; then
     run sudo dnf "${dnf_flags[@]}" copr enable duxlabs/dux-repo
     run sudo dnf "${dnf_flags[@]}" upgrade --refresh --best "${fedora_upgrade[@]}"
     run sudo dnf "${dnf_flags[@]}" install --best "${fedora_packages[@]}"
+    if [ "$REGREET" = 1 ]; then
+      run sudo dnf "${dnf_flags[@]}" copr enable mystical-devil/ReGreet
+      run sudo dnf "${dnf_flags[@]}" install --refresh greetd greetd-selinux cage /usr/bin/dbus-run-session
+      run sudo dnf "${dnf_flags[@]}" install --from-repo=copr:copr.fedorainfracloud.org:mystical-devil:ReGreet ReGreet
+    fi
     if [ "$DRY" = 0 ]; then
       while read -r package minimum; do
         version="$(rpm -q --qf '%{VERSION}\n' "$package")"
@@ -77,6 +87,7 @@ VERSIONS
       qs --version >/dev/null || die "Quickshell could not start; check the installed Qt and Quickshell versions"
     fi
     run bash "$SRC/scripts/install-nerd-font.sh"
+    [ "$REGREET" = 0 ] || say "ReGreet setup and configuration paths are in README.md under ReGreet login screen"
   else
     warn "skipping RPMs and the Nerd Font (see the Fedora requirements in README.md)"
   fi
