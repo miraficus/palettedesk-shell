@@ -31,16 +31,20 @@ RowLayout {
     Component.onCompleted: Qt.callLater(checkNext)
     ColumnLayout {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
         spacing: 2
         Text {
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
             text: row.label
+            wrapMode: Text.Wrap
             color: Theme.text
             font.family: Theme.font
             font.pixelSize: Theme.fontSize
         }
         Text {
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
             visible: row.description !== ""
             text: row.description
             wrapMode: Text.Wrap

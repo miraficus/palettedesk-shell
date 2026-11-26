@@ -99,14 +99,18 @@ ColumnLayout {
             title: modelData.name + (modelData.description ? "  ·  " + modelData.description : "")
 
             SettingRow {
+                id: resolutionRow
                 label: I18n.t("Resolution and refresh rate")
-                description: I18n.t("Now ") + page.ipc(card.modelData).width + "x" + page.ipc(card.modelData).height
-                             + " at " + Number(page.ipc(card.modelData).refreshRate ?? 0).toFixed(0) + " Hz"
+                description: {
+                    const monitor = page.ipc(card.modelData);
+                    return I18n.t("Current: %1 × %2 at %3 Hz")
+                        .arg(monitor.width).arg(monitor.height).arg(Number(monitor.refreshRate ?? 0).toFixed(0));
+                }
                 Item {
                     id: wrap
-                    width: 420
+                    width: implicitWidth
                     height: flow.height
-                    implicitWidth: 420
+                    implicitWidth: Math.min(420, resolutionRow.width * 0.58)
                     implicitHeight: flow.height
                     Flow {
                     id: flow

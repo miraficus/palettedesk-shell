@@ -2773,7 +2773,8 @@ Scope {
                 // Sidebar
                 Rectangle {
                     Layout.fillHeight: true
-                    Layout.preferredWidth: Settings.s.uiSidebarWidth
+                    Layout.preferredWidth: Math.min(Settings.s.uiSidebarWidth, panel.width * 0.45)
+                    clip: true
                     color: Theme.alpha(Theme.surfaceContainer, 0.45)
                     radius: panel.radius
                     // square off the right edge
@@ -2824,6 +2825,8 @@ Scope {
                         spacing: 4
 
                         RowLayout {
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             Layout.bottomMargin: 12
                             Layout.leftMargin: 6
                             spacing: 10
@@ -2839,6 +2842,9 @@ Scope {
                                 }
                             }
                             Text {
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                elide: Text.ElideRight
                                 text: I18n.t("Settings")
                                 color: Theme.text
                                 font.family: Theme.font
@@ -2850,6 +2856,7 @@ Scope {
                         // search field
                         Rectangle {
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             Layout.bottomMargin: 10
                             implicitHeight: 36
                             radius: 18
@@ -2893,6 +2900,8 @@ Scope {
                                     e.accepted = true;
                                 }
                                 Text {
+                                    width: parent.width
+                                    elide: Text.ElideRight
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: !searchInput.text
                                     text: searchInput.activeFocus ? I18n.t("Type to search…") : I18n.t("Search  (just type)")
@@ -2922,6 +2931,7 @@ Scope {
                         Flickable {
                             id: navFlick
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             Layout.fillHeight: true
                             Layout.minimumHeight: 120
                             contentWidth: width
@@ -2941,7 +2951,7 @@ Scope {
 
                             // sliding selection highlight
                             Rectangle {
-                                width: parent.width
+                                width: navFlick.width
                                 height: 34
                                 radius: 12
                                 y: root.page * (34 + navCol.spacing)
@@ -2960,7 +2970,7 @@ Scope {
 
                             Column {
                                 id: navCol
-                                width: parent.width
+                                width: navFlick.width
                                 spacing: 2
                                 Repeater {
                                     model: root.pages
@@ -2979,13 +2989,16 @@ Scope {
                                             opacity: navMouse.containsMouse && !nav.current ? 0.12 : 0
                                             Behavior on opacity { NumberAnimation { duration: 120 } }
                                         }
-                                        Row {
+                                        RowLayout {
                                             anchors.verticalCenter: parent.verticalCenter
                                             anchors.left: parent.left
+                                            anchors.right: parent.right
                                             anchors.leftMargin: 12
+                                            anchors.rightMargin: 12
                                             spacing: 12
                                             Item {   // fixed slot so every label starts at the same x
-                                                width: 20; height: 20
+                                                Layout.preferredWidth: 20
+                                                Layout.preferredHeight: 20
                                                 Text {
                                                     anchors.centerIn: parent
                                                     text: nav.modelData.icon
@@ -2996,6 +3009,9 @@ Scope {
                                                 }
                                             }
                                             Text {
+                                                Layout.fillWidth: true
+                                                Layout.minimumWidth: 0
+                                                elide: Text.ElideRight
                                                 text: nav.modelData.name
                                                 color: nav.current ? (Settings.s.uiSidebarStyle === "pill" ? Theme.textOnPrimary : Theme.primary) : Theme.text
                                                 font.family: Theme.font
@@ -3016,7 +3032,9 @@ Scope {
                             }
                         }
 
-                        Row {
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             Layout.leftMargin: 8
                             spacing: 8
                             Text {
@@ -3027,7 +3045,10 @@ Scope {
                                 font.pixelSize: Theme.fontSize - 2
                             }
                             Text {
-                                text: I18n.t("Changes apply instantly\nand save automatically")
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                wrapMode: Text.Wrap
+                                text: I18n.t("Changes are saved automatically")
                                 color: Theme.outline
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontSize - 3
