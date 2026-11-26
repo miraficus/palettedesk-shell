@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installer for PaletteDesk Shell, a Hyprland + Quickshell rice (Arch and Arch-based distros).
+# Installer for PaletteDesk Shell on Fedora and Arch-based distributions.
 #
 #   ./install.sh [--dry-run] [--yes] [--no-packages] [--aur] [--firefox] [--wallpapers] [--help]
 #
@@ -42,7 +42,42 @@ list() { sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$1"; }
 [ "$DRY" = 1 ] && say "dry run: nothing will be changed"
 
 # ---------------------------------------------------------------- packages
-if [ "$PKGS" = 1 ]; then
+if [ "$PKGS" = 1 ] && [ -f /etc/fedora-release ]; then
+  command -v dnf >/dev/null || die "DNF is required for automatic installation (use --no-packages for a manual setup)"
+  [ ! -e /run/ostree-booted ] || die "automatic package installation requires a DNF-based Fedora system (use --no-packages after setting up dependencies)"
+  [ "$AUR" = 0 ] || warn "--aur is only available on Arch"
+  say "Fedora packages: Hyprland and its utilities from lionheartp/Hyprland, Quickshell and Matugen from duxlabs/dux-repo"
+  if [ "$DRY" = 1 ] || ask "enable these COPRs, update Qt 6, and install the Fedora packages?"; then
+    dnf_flags=()
+    [ "$YES" = 0 ] || dnf_flags=(-y)
+    mapfile -t fedora_packages < <(list "$SRC/packages/fedora.txt")
+    fedora_upgrade=('qt6-*')
+    for package in hyprland hyprland-guiutils hyprsunset xdg-desktop-portal-hyprland quickshell matugen; do
+      if rpm -q "$package" >/dev/null 2>&1; then
+        fedora_upgrade+=("$package")
+      fi
+    done
+    run sudo dnf "${dnf_flags[@]}" copr enable lionheartp/Hyprland
+    run sudo dnf "${dnf_flags[@]}" copr enable duxlabs/dux-repo
+    run sudo dnf "${dnf_flags[@]}" upgrade --refresh --best "${fedora_upgrade[@]}"
+    run sudo dnf "${dnf_flags[@]}" install --best "${fedora_packages[@]}"
+    if [ "$DRY" = 0 ]; then
+      while read -r package minimum; do
+        version="$(rpm -q --qf '%{VERSION}\n' "$package")"
+        [ "$(printf '%s\n%s\n' "$version" "$minimum" | sort -V | head -1)" = "$minimum" ] \
+          || die "$package $version is too old; PaletteDesk needs $minimum or newer"
+      done <<'VERSIONS'
+hyprland 0.57.0
+quickshell 0.3.2
+matugen 4.0.0
+VERSIONS
+      qs --version >/dev/null || die "Quickshell could not start; check the installed Qt and Quickshell versions"
+    fi
+    run bash "$SRC/scripts/install-nerd-font.sh"
+  else
+    warn "skipping RPMs and the Nerd Font (see the Fedora requirements in README.md)"
+  fi
+elif [ "$PKGS" = 1 ]; then
   command -v pacman >/dev/null || die "pacman not found - this installer is for Arch-based systems (use --no-packages to skip)"
   missing=(); for p in $(list "$SRC/packages/pacman.txt"); do pacman -Qq "$p" >/dev/null 2>&1 || missing+=("$p"); done
   if [ ${#missing[@]} -gt 0 ]; then
@@ -106,8 +141,6 @@ install_path "$C/hypr/shaders"                "$CFG/hypr/shaders"   # full-scree
 install_path "$C/matugen/templates"          "$CFG/matugen/templates"
 install_path "$C/matugen/config.toml"        "$CFG/matugen/config.toml"
 install_path "$C/kitty/kitty.conf"           "$CFG/kitty/kitty.conf"
-install_path "$C/fish/config.fish"           "$CFG/fish/config.fish"
-install_path "$C/fish/functions/fish_prompt.fish" "$CFG/fish/functions/fish_prompt.fish"
 install_path "$C/rice/settings.json"         "$CFG/rice/settings.json" keep   # your settings are never overwritten
 install_path "$SRC/scripts/palettedesk"        "$HOME/.local/bin/palettedesk"   # manage the install: palettedesk --help
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) warn "add ~/.local/bin to your PATH to use the palettedesk command" ;; esac
@@ -150,7 +183,7 @@ if [ "$DRY" = 0 ]; then
   for f in "$CFG/gtk-3.0/gtk.css" "$CFG/gtk-4.0/gtk.css"; do
     [ -f "$f" ] && ! grep -qi 'matugen\|rice' "$f" && { say "backing up ${f/#$HOME/~}"; backup "$f"; }
   done
-  mkdir -p "$CFG/gtk-3.0" "$CFG/gtk-4.0" "$CFG/qt6ct/colors" "$CFG/fish/conf.d"
+  mkdir -p "$CFG/gtk-3.0" "$CFG/gtk-4.0" "$CFG/qt6ct/colors"
   if [ -f "$STATE/rice/colors.json" ]; then
     say "keeping your current wallpaper and colors"
   else
@@ -184,5 +217,4 @@ Done. Next steps:
      Logging in fresh also lets PipeWire load the equalizer.
   2. Optional: re-run with --wallpapers (or scripts/fetch-wallpapers.sh) for the built-in themes' wallpapers.
   3. Optional: "Middle click acts as right click" needs a one-time setup from Settings > Input.
-  4. Optional: chsh -s /usr/bin/fish
 NOTE

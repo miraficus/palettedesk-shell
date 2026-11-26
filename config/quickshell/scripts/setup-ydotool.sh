@@ -13,7 +13,11 @@ if [ -e /etc/NIXOS ]; then
 fi
 [ "$(id -u)" = 0 ] || { echo "run with pkexec or sudo" >&2; exit 1; }
 
-pacman -S --needed --noconfirm ydotool
+if [ -f /etc/fedora-release ]; then
+  dnf install -y ydotool
+else
+  pacman -S --needed --noconfirm ydotool
+fi
 
 echo uinput > /etc/modules-load.d/uinput.conf
 cat > /etc/udev/rules.d/80-uinput-uaccess.rules <<'RULE'

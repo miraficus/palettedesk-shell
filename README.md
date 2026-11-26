@@ -57,11 +57,39 @@ Also built in: Neon Cyberpunk, Glass Aurora, Paper Light, Terminal Mono, Sakura 
 
 ## Requirements
 
-- Arch Linux or an Arch-based distro (the installer uses pacman)
+- Fedora 44 with DNF, Arch Linux or an Arch-based distro
 - **Hyprland 0.57 or newer** (this config is `hyprland.lua`, not the old `.conf`)
+- **Quickshell 0.3.2 or newer** and **Matugen 4.0 or newer** on Fedora
 - A Wayland session you can log in to; NetworkManager and bluetoothd running for the Wi-Fi/Bluetooth tiles
 
-## Install
+## Install on Fedora 44
+
+```sh
+git clone --branch fedora https://github.com/miraficus/palettedesk-shell.git
+cd palettedesk-shell
+./install.sh --dry-run
+./install.sh
+```
+
+The installer asks before enabling the [Hyprland COPR](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland/)
+and the [Dux COPR](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/). It updates the installed Qt 6 packages,
+installs [the Fedora RPMs](packages/fedora.txt), checks that Quickshell starts, and installs JetBrainsMono Nerd Font for
+the current user. The COPRs supply Hyprland and its utilities, including `hyprland-guiutils`, plus the newer Quickshell
+and Matugen builds that Fedora's standard repositories lack. With dependencies and the font already installed,
+use `./install.sh --no-packages` to deploy just the configuration.
+
+For an existing PaletteDesk install, clone the Fedora branch into a separate directory if your current clone has local
+changes. Run the installer from the new clone and log back into Hyprland. Your existing `~/.config/rice/settings.json`
+is kept. On a fresh install the bar starts at the bottom. Kitty uses your account's configured login shell and prompt.
+
+On Fedora, startup imports the Hyprland session environment into D-Bus and systemd before starting the two desktop
+portal backends and launching Quickshell. If either portal still reports a failure after login, inspect its journal:
+
+```sh
+journalctl --user -b -u xdg-desktop-portal-gtk.service -u xdg-desktop-portal-hyprland.service
+```
+
+## Install on Arch
 
 ```sh
 git clone https://github.com/fruttibarr/palettedesk-shell && cd palettedesk-shell
@@ -80,7 +108,7 @@ The installer:
 - never runs as root, never enables services, never touches `/etc`
 
 It replaces these in `~/.config`: `quickshell/`, `hypr/hyprland.lua`, `matugen/`, `kitty/kitty.conf`,
-`fish/config.fish`, `fish/functions/fish_prompt.fish`, `qt6ct/qt6ct.conf`; matugen then rewrites the
+`qt6ct/qt6ct.conf`; matugen then rewrites the
 GTK stylesheets and the generated `*colors*` files.
 
 Re-running is safe: identical files are skipped.
@@ -118,7 +146,7 @@ nixpkgs' Quickshell does not bundle.
 2. Wallpapers: put images in `~/Pictures/Wallpapers`, or run `./install.sh --wallpapers` / `scripts/fetch-wallpapers.sh` to download just the 18 wallpapers the
    built-in themes use (about 75 MB, one file each straight from its author's GitHub repo or wallhaven.cc). They belong to their
    authors and are not included in this repository; check each repo's license before reusing them.
-3. Optional: `sudo pacman -S swh-plugins` for the equalizer's real limiter.
+3. Optional: install `swh-plugins` for the equalizer's real limiter.
 4. Optional: Settings → Input → "Middle click acts as right click" runs a one-time ydotool setup (asks for your password).
 
 ## Default keys

@@ -45,7 +45,7 @@
     },
     "barMargin": 10,
     "barOpacity": 0.25,
-    "barPosition": "top",
+    "barPosition": "bottom",
     "barShadow": true,
     "barSheen": true,
     "barStyle": "floating",

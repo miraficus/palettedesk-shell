@@ -64,7 +64,7 @@ Singleton {
             "notifTimeout": 5,
         "drawTerminal": true,
         "drawTerminalCommand": "kitty",
-        "barPosition": "top",
+        "barPosition": "bottom",
         "barStyle": "floating",
         "barHeight": 38,
         "barFollowGaps": true,
@@ -1058,7 +1058,7 @@ Singleton {
             property int notifTimeout: 5
             property bool drawTerminal: true
             property string drawTerminalCommand: "kitty"
-            property string barPosition: "top"
+            property string barPosition: "bottom"
             property string barStyle: "floating"
             property int barHeight: 38
             property bool barFollowGaps: true

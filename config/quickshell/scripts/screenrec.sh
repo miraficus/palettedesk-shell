@@ -30,7 +30,7 @@ do_status() {
 
 do_start() {
   running && exit 0
-  command -v wf-recorder >/dev/null || { notify-send -a "Screen recorder" -u critical "wf-recorder is not installed" "Install it:  sudo pacman -S wf-recorder"; exit 1; }
+  command -v wf-recorder >/dev/null || { notify-send -a "Screen recorder" -u critical "wf-recorder is not installed" "Install wf-recorder with your package manager."; exit 1; }
 
   local mode="${1:-$(cfg recMode region)}"
   local fmt fps quality enc audio dir countdown

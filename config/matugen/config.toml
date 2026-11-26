@@ -26,7 +26,3 @@ output_path = "~/.config/gtk-4.0/gtk.css"
 input_path = "~/.config/matugen/templates/qt6ct.conf"
 output_path = "~/.config/qt6ct/colors/matugen.conf"
 
-[templates.fish]
-input_path = "~/.config/matugen/templates/fish.fish"
-output_path = "~/.config/fish/conf.d/rice-colors.fish"
-

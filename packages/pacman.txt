@@ -7,7 +7,6 @@ qt6-declarative
 qt6-multimedia-ffmpeg
 qt6ct
 kitty
-fish
 thunar
 pipewire
 pipewire-pulse
