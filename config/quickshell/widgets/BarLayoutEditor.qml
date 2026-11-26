@@ -1,3 +1,4 @@
+import qs.i18n
 import qs.services
 import QtQuick
 import QtQuick.Layouts
@@ -169,7 +170,7 @@ Item {
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 }
             spacing: 6
             Text {
-                text: ed.zoneNames[box.zone]
+                text: I18n.t(ed.zoneNames[box.zone])
                 color: Theme.subtext
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 3
@@ -262,7 +263,7 @@ Item {
                 }
                 Text {
                     visible: rep.count === 0
-                    text: box.zone === "hidden" ? "Everything is in the bar" : "Drop modules here"
+                    text: box.zone === "hidden" ? I18n.t("Everything is in the bar") : I18n.t("Drop modules here")
                     color: Theme.outline
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 2
@@ -286,7 +287,7 @@ Item {
         Text {
             width: parent.width
             wrapMode: Text.Wrap
-            text: "Drag modules between zones or into “Not in bar”. Click a module to jump to its settings. Keyboard: ←/→ reorder, ↑/↓ change zone, Delete removes. Right-click also removes."
+            text: I18n.t("Drag modules between zones or into “Not in bar”. Click a module to jump to its settings. Keyboard: ←/→ reorder, ↑/↓ change zone, Delete removes. Right-click also removes.")
             color: Theme.subtext
             font.family: Theme.font
             font.pixelSize: Theme.fontSize - 3

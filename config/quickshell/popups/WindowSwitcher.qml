@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -118,7 +119,7 @@ Scope {
                                        font.family: Theme.font; font.pixelSize: 48 }
                                 Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: card.modelData.title || root.appClass(card.modelData)
                                        color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
-                                Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: "workspace " + (card.modelData.workspace?.id ?? "?")
+                                Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: I18n.t("workspace ") + (card.modelData.workspace?.id ?? "?")
                                        color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 4 }
                             }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.index = card.index; root.commit(); } }
@@ -155,7 +156,7 @@ Scope {
                 ColumnLayout {
                     id: ovCol
                     width: parent.width; spacing: 12
-                    Text { text: "Workspaces"; color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 6; font.weight: Font.Bold }
+                    Text { text: I18n.t("Workspaces"); color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 6; font.weight: Font.Bold }
                     GridLayout {
                         id: wsGrid
                         Layout.fillWidth: true; columns: 3; rowSpacing: 12; columnSpacing: 12
@@ -172,9 +173,9 @@ Scope {
                                 border.width: current ? 2 : 0; border.color: Theme.primary
                                 ColumnLayout {
                                     id: col; anchors.fill: parent; anchors.margins: 12; spacing: 6
-                                    Text { text: "Workspace " + wc.modelData; color: wc.current ? Theme.primary : Theme.text; font.family: Theme.font
+                                    Text { text: I18n.t("Workspace ") + wc.modelData; color: wc.current ? Theme.primary : Theme.text; font.family: Theme.font
                                            font.pixelSize: Theme.fontSize; font.weight: Font.Bold }
-                                    Text { visible: wc.wins.length === 0; text: "empty"; color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
+                                    Text { visible: wc.wins.length === 0; text: I18n.t("empty"); color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
                                     Repeater {
                                         model: wc.wins
                                         RowLayout {

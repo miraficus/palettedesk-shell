@@ -1,4 +1,5 @@
 pragma Singleton
+import qs.i18n
 import Quickshell
 import Quickshell.Networking
 import QtQuick
@@ -22,8 +23,8 @@ Singleton {
         : strength > 0.75 ? "󰤨" : strength > 0.5 ? "󰤥" : strength > 0.25 ? "󰤢" : "󰤟"
 
     readonly property string label: wired ? "Ethernet"
-        : !wifiEnabled ? "Off"
-        : active ? active.name : "Not connected"
+        : !wifiEnabled ? I18n.t("Off")
+        : active ? active.name : I18n.t("Not connected")
 
     readonly property bool connected: wired || active !== null
 

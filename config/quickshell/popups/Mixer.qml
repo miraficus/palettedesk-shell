@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Services.Pipewire
 import Quickshell.Io
@@ -103,11 +104,11 @@ Scope {
                     Text { text: "Audio"; color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 6; font.weight: Font.Bold }
                     Text {
                         visible: root.viaEq; Layout.fillWidth: true; wrapMode: Text.WordWrap
-                        text: "Sound is going through the equalizer. Picking a different output here bypasses it."
+                        text: I18n.t("Sound is going through the equalizer. Picking a different output here bypasses it.")
                         color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 3
                     }
 
-                    Section { text: "OUTPUT" }
+                    Section { text: I18n.t("OUTPUT") }
                     Flow {
                         Layout.fillWidth: true; spacing: 6
                         Repeater {
@@ -124,9 +125,9 @@ Scope {
                             }
                         }
                     }
-                    VolRow { visible: !!root.defSink?.audio; node: root.defSink ?? null; title: "Master volume" }
+                    VolRow { visible: !!root.defSink?.audio; node: root.defSink ?? null; title: I18n.t("Master volume") }
 
-                    Section { text: "INPUT" }
+                    Section { text: I18n.t("INPUT") }
                     Flow {
                         Layout.fillWidth: true; spacing: 6
                         Repeater {
@@ -143,11 +144,11 @@ Scope {
                             }
                         }
                     }
-                    Text { visible: root.sources.length === 0; text: "No microphone found"; color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
-                    VolRow { visible: !!root.defSource?.audio; node: root.defSource ?? null; title: "Microphone" }
+                    Text { visible: root.sources.length === 0; text: I18n.t("No microphone found"); color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
+                    VolRow { visible: !!root.defSource?.audio; node: root.defSource ?? null; title: I18n.t("Microphone") }
 
-                    Section { text: "APPS" }
-                    Text { visible: root.playing.length === 0 && root.recording.length === 0; text: "Nothing is playing"
+                    Section { text: I18n.t("APPS") }
+                    Text { visible: root.playing.length === 0 && root.recording.length === 0; text: I18n.t("Nothing is playing")
                            color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
                     Repeater { model: root.playing;   VolRow { required property var modelData; node: modelData; title: root.appLabel(modelData) } }
                     Repeater { model: root.recording; VolRow { required property var modelData; node: modelData; title: "󰍬 " + root.appLabel(modelData) } }

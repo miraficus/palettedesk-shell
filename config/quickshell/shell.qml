@@ -3,9 +3,17 @@ import Quickshell
 import qs.bar
 import qs.popups
 import qs.system
+import qs.i18n
+import qs.services
 import QtQuick
 
 ShellRoot {
+    Binding {
+        target: I18n
+        property: "preference"
+        value: Settings.s.uiLanguage
+    }
+
     // One wallpaper + one bar per monitor
     Variants {
         model: Quickshell.screens

@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -81,7 +82,7 @@ Scope {
                     spacing: 10
 
                     Text {
-                        text: "󰺢  Equalizer"
+                        text: I18n.t("󰺢  Equalizer")
                         color: Theme.text
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize + 3
@@ -111,7 +112,7 @@ Scope {
 
                     Text {
                         visible: !Eq.available
-                        text: "filter not running"
+                        text: I18n.t("filter not running")
                         color: Theme.error
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1
@@ -123,14 +124,14 @@ Scope {
                         model: Eq.presetNames
                         Pill {
                             required property string modelData
-                            text: modelData
+                            text: I18n.t(modelData)
                             selected: Eq.preset === modelData
                             onClicked: Eq.applyPreset(modelData)
                         }
                     }
                     Pill {
                         visible: Eq.preset === "Custom"
-                        text: "Custom"
+                        text: I18n.t("Custom")
                         selected: true
                     }
                 }
@@ -293,7 +294,7 @@ Scope {
                     spacing: 12
 
                     Text {
-                        text: "Preamp"
+                        text: I18n.t("Preamp")
                         color: Theme.text
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1
@@ -313,13 +314,13 @@ Scope {
                         font.pixelSize: Theme.fontSize - 1
                     }
                     Pill {
-                        text: "󰁪  Auto headroom"
+                        text: I18n.t("󰁪  Auto headroom")
                         selected: Eq.autoHeadroom
                         onClicked: Eq.setAutoHeadroom(!Eq.autoHeadroom)
                     }
                     Text {
                         visible: Eq.clipping
-                        text: "boosts exceed headroom by " + (Eq.preamp + Eq.peakDb).toFixed(1) + " dB"
+                        text: I18n.t("boosts exceed headroom by ") + (Eq.preamp + Eq.peakDb).toFixed(1) + " dB"
                         color: Theme.error
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 2
@@ -327,13 +328,13 @@ Scope {
                     Item { Layout.fillWidth: true }
                     Text {
                         visible: !Eq.clipping
-                        text: "Tip: double-click a band to reset it"
+                        text: I18n.t("Tip: double-click a band to reset it")
                         color: Theme.outline
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 2
                     }
                     Pill {
-                        text: "󰑓  Reset"
+                        text: I18n.t("󰑓  Reset")
                         onClicked: Eq.applyPreset("Flat")
                     }
                 }
@@ -344,7 +345,7 @@ Scope {
                     spacing: 10
 
                     Pill {
-                        text: "High-pass"
+                        text: I18n.t("High-pass")
                         selected: Eq.hpOn
                         onClicked: Eq.setHighPass(!Eq.hpOn, 0)
                     }
@@ -357,7 +358,7 @@ Scope {
                     }
                     Text {
                         Layout.preferredWidth: 54
-                        text: Eq.hpOn ? Eq.label(Eq.hpFreq) + " Hz" : "off"
+                        text: Eq.hpOn ? Eq.label(Eq.hpFreq) + " Hz" : I18n.t("off")
                         color: Theme.subtext
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1
@@ -365,7 +366,7 @@ Scope {
 
                     Pill {
                         Layout.leftMargin: 8
-                        text: "Low-pass"
+                        text: I18n.t("Low-pass")
                         selected: Eq.lpOn
                         onClicked: Eq.setLowPass(!Eq.lpOn, 0)
                     }
@@ -378,7 +379,7 @@ Scope {
                     }
                     Text {
                         Layout.preferredWidth: 54
-                        text: Eq.lpOn ? Eq.label(Eq.lpFreq) + " Hz" : "off"
+                        text: Eq.lpOn ? Eq.label(Eq.lpFreq) + " Hz" : I18n.t("off")
                         color: Theme.subtext
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1
@@ -386,7 +387,7 @@ Scope {
 
                     Text {
                         Layout.leftMargin: 8
-                        text: Eq.realLimiter ? "󰕾  Volume limit" : "󰕾  Volume limit (hard clip)"
+                        text: Eq.realLimiter ? I18n.t("󰕾  Volume limit") : I18n.t("󰕾  Volume limit (hard clip)")
                         color: Theme.text
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1

@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Services.Mpris
 import qs.services
@@ -21,7 +22,7 @@ Item {
     Column {
         anchors { left: art.right; leftMargin: 14; right: parent.right; verticalCenter: parent.verticalCenter }
         spacing: 3
-        Text { width: parent.width; elide: Text.ElideRight; text: w.p ? (w.p.trackTitle || w.p.identity) : "Nothing playing"; color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 2; font.weight: Font.Bold }
+        Text { width: parent.width; elide: Text.ElideRight; text: w.p ? (w.p.trackTitle || w.p.identity) : I18n.t("Nothing playing"); color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 2; font.weight: Font.Bold }
         Text { width: parent.width; elide: Text.ElideRight; text: w.p?.trackArtist ?? ""; color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
         Row {
             spacing: 14

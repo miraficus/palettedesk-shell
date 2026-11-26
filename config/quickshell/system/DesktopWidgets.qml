@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -23,9 +24,9 @@ Scope {
     Component.onCompleted: syncUids()
 
     readonly property var types: [
-        { id: "clock", name: "Clock", icon: "󰥔" }, { id: "calendar", name: "Calendar", icon: "󰃭" }, { id: "media", name: "Now playing", icon: "󰎆" },
-        { id: "system", name: "CPU & RAM", icon: "󰍛" }, { id: "weather", name: "Weather", icon: "󰖐" }, { id: "notes", name: "Note", icon: "󰎞" },
-        { id: "lyrics", name: "Lyrics", icon: "󰎈" }, { id: "command", name: "Command output", icon: "󰆍" },
+        { id: "clock", name: I18n.t("Clock"), icon: "󰥔" }, { id: "calendar", name: I18n.t("Calendar"), icon: "󰃭" }, { id: "media", name: I18n.t("Now playing"), icon: "󰎆" },
+        { id: "system", name: I18n.t("CPU & RAM"), icon: "󰍛" }, { id: "weather", name: I18n.t("Weather"), icon: "󰖐" }, { id: "notes", name: I18n.t("Note"), icon: "󰎞" },
+        { id: "lyrics", name: I18n.t("Lyrics"), icon: "󰎈" }, { id: "command", name: I18n.t("Command output"), icon: "󰆍" },
     ]
     function typeName(id) { return (types.find(t => t.id === id) ?? { name: id }).name; }
     function cfgOf(uid) { return widgets.find(w => w.uid === uid) ?? ({}); }
@@ -199,7 +200,7 @@ Scope {
                     id: tools
                     anchors.centerIn: parent
                     spacing: 8
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: "Add:"; color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.t("Add:"); color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
                     Repeater {
                         model: root.types
                         Rectangle {
@@ -212,14 +213,14 @@ Scope {
                     }
                     Rectangle {
                         height: 32; width: dl.implicitWidth + 26; radius: 16; color: Theme.primary
-                        Text { id: dl; anchors.centerIn: parent; text: "Done"; color: Theme.textOnPrimary; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1; font.bold: true }
+                        Text { id: dl; anchors.centerIn: parent; text: I18n.t("Done"); color: Theme.textOnPrimary; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1; font.bold: true }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Globals.deskEdit = false }
                     }
                 }
             }
             Text {
                 anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 124 }
-                text: "Drag to move · corner handle to resize · ✕ to remove · Esc when done"
+                text: I18n.t("Drag to move · corner handle to resize · ✕ to remove · Esc when done")
                 color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2
             }
         }

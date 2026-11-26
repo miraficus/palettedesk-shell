@@ -1,3 +1,4 @@
+import qs.i18n
 import qs.services
 import QtQuick
 import QtQuick.Layouts
@@ -8,19 +9,19 @@ ColumnLayout {
     readonly property var cfg: Settings.s
     spacing: 16
     readonly property var presets: [
-        { label: "Subtle", v: { blurSize: 4, blurPasses: 2, blurBrightness: 1.0, blurVibrancy: 0.1, blurNoise: 0.01, blurContrast: 1.0 } },
-        { label: "Balanced", v: { blurSize: 9, blurPasses: 4, blurBrightness: 0.9, blurVibrancy: 0.25, blurNoise: 0.015, blurContrast: 1.0 } },
-        { label: "Frosted", v: { blurSize: 12, blurPasses: 4, blurBrightness: 1.05, blurVibrancy: 0.15, blurNoise: 0.04, blurContrast: 0.9 } },
-        { label: "Deep dark", v: { blurSize: 14, blurPasses: 5, blurBrightness: 0.7, blurVibrancy: 0.4, blurNoise: 0.02, blurContrast: 1.15 } },
-        { label: "Dreamy", v: { blurSize: 18, blurPasses: 6, blurBrightness: 1.0, blurVibrancy: 0.7, blurNoise: 0.01, blurContrast: 0.95 } }
+        { label: I18n.t("Subtle"), v: { blurSize: 4, blurPasses: 2, blurBrightness: 1.0, blurVibrancy: 0.1, blurNoise: 0.01, blurContrast: 1.0 } },
+        { label: I18n.t("Balanced"), v: { blurSize: 9, blurPasses: 4, blurBrightness: 0.9, blurVibrancy: 0.25, blurNoise: 0.015, blurContrast: 1.0 } },
+        { label: I18n.t("Frosted"), v: { blurSize: 12, blurPasses: 4, blurBrightness: 1.05, blurVibrancy: 0.15, blurNoise: 0.04, blurContrast: 0.9 } },
+        { label: I18n.t("Deep dark"), v: { blurSize: 14, blurPasses: 5, blurBrightness: 0.7, blurVibrancy: 0.4, blurNoise: 0.02, blurContrast: 1.15 } },
+        { label: I18n.t("Dreamy"), v: { blurSize: 18, blurPasses: 6, blurBrightness: 1.0, blurVibrancy: 0.7, blurNoise: 0.01, blurContrast: 0.95 } }
     ]
     function matches(p) { for (const k in p.v) if (Math.abs(cfg[k] - p.v[k]) > 0.0001) return false; return true; }
 
     SettingSection {
-        title: "Quick looks"
+        title: I18n.t("Quick looks")
         SettingRow {
-            label: "Blur look"; keywords: "blur preset quick frosted subtle dreamy dark glass"
-            description: "Sets radius, passes, brightness, vibrancy, grain and contrast together. Fine-tune below."
+            label: I18n.t("Blur look"); keywords: "blur preset quick frosted subtle dreamy dark glass"
+            description: I18n.t("Sets radius, passes, brightness, vibrancy, grain and contrast together. Fine-tune below.")
         }
         Flow {
             Layout.fillWidth: true
@@ -41,24 +42,24 @@ ColumnLayout {
         }
     }
     SettingSection {
-        title: "Advanced"
+        title: I18n.t("Advanced")
         SettingRow {
-            label: "Fast blur path"; keywords: "new optimizations performance cache"
-            description: "Caches the blurred background so it is cheaper to draw. Turn off if blur flickers."
+            label: I18n.t("Fast blur path"); keywords: "new optimizations performance cache"
+            description: I18n.t("Caches the blurred background so it is cheaper to draw. Turn off if blur flickers.")
             Toggle { checked: pg.cfg.blurNewOptimizations; onToggled: v => Settings.set("blurNewOptimizations", v) }
         }
         SettingRow {
-            label: "Blur see-through windows fully"; keywords: "ignore opacity transparent windows terminal"
-            description: "Translucent windows (like a terminal at 70%) get the full blur behind them."
+            label: I18n.t("Blur see-through windows fully"); keywords: "ignore opacity transparent windows terminal"
+            description: I18n.t("Translucent windows (like a terminal at 70%) get the full blur behind them.")
             Toggle { checked: pg.cfg.blurIgnoreOpacity; onToggled: v => Settings.set("blurIgnoreOpacity", v) }
         }
         SettingRow {
             label: "Menu blur cutoff"; keywords: "popups ignore alpha threshold transparent pixels"
-            description: "Menu and popup pixels more transparent than this are not blurred."
+            description: I18n.t("Menu and popup pixels more transparent than this are not blurred.")
             ValueSlider { from: 0; to: 1; stepSize: 0.05; decimals: 2; value: pg.cfg.blurPopupsAlpha; onMoved: v => Settings.set("blurPopupsAlpha", v) }
         }
         SettingRow {
-            label: "Blur input method popups"; keywords: "ime keyboard candidate"
+            label: I18n.t("Blur input method popups"); keywords: "ime keyboard candidate"
             Toggle { checked: pg.cfg.blurInputMethods; onToggled: v => Settings.set("blurInputMethods", v) }
         }
     }

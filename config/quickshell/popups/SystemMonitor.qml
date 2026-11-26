@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -80,8 +81,8 @@ Scope {
                 ColumnLayout {
                     id: body
                     width: parent.width; spacing: 10
-                    Text { text: "System"; color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 6; font.weight: Font.Bold }
-                    Label { visible: !root.d; text: "Reading…"; color: Theme.subtext }
+                    Text { text: I18n.t("System"); color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 6; font.weight: Font.Bold }
+                    Label { visible: !root.d; text: I18n.t("Reading…"); color: Theme.subtext }
 
                     RowLayout {
                         visible: !!root.d; Layout.fillWidth: true; spacing: 10
@@ -91,7 +92,7 @@ Scope {
                                 heading: "CPU"
                                 RowLayout { Label { text: (root.d?.cpu ?? 0).toFixed(0) + "%"; font.pixelSize: Theme.fontSize + 10; font.weight: Font.Bold; color: Theme.primary }
                                             Item { Layout.fillWidth: true }
-                                            Label { text: (root.d?.cores?.length ?? 0) + " cores"; color: Theme.subtext } }
+                                            Label { text: (root.d?.cores?.length ?? 0) + I18n.t(" cores"); color: Theme.subtext } }
                                 Graph { Layout.fillWidth: true; Layout.preferredHeight: 70; values: root.cpuHist; color: Theme.primary }
                                 Flow {
                                     Layout.fillWidth: true; spacing: 4
@@ -102,50 +103,50 @@ Scope {
                                 }
                             }
                             Card {
-                                heading: "MEMORY"
+                                heading: I18n.t("MEMORY")
                                 Label { text: root.gb(root.d?.mem.used ?? 0) + " / " + root.gb(root.d?.mem.total ?? 0) + " GB" }
                                 Bar { frac: (root.d?.mem.used ?? 0) / Math.max(1, root.d?.mem.total ?? 1) }
                                 Label { visible: (root.d?.mem.swap_total ?? 0) > 0; text: "Swap " + root.gb(root.d?.mem.swap_used ?? 0) + " / " + root.gb(root.d?.mem.swap_total ?? 0) + " GB"; color: Theme.subtext }
                             }
                             Card {
-                                visible: !!root.d?.battery; heading: "BATTERY"
+                                visible: !!root.d?.battery; heading: I18n.t("BATTERY")
                                 Label { text: (root.d?.battery?.percent ?? 0) + "%   ·   " + (root.d?.battery?.status ?? "")
                                         + (root.d?.battery?.watts ? "   ·   " + root.d.battery.watts + " W" : "")
-                                        + (root.d?.battery?.minutes ? "   ·   " + Math.floor(root.d.battery.minutes / 60) + "h " + (root.d.battery.minutes % 60) + "m left" : "") }
+                                        + (root.d?.battery?.minutes ? "   ·   " + Math.floor(root.d.battery.minutes / 60) + "h " + (root.d.battery.minutes % 60) + I18n.t("m left") : "") }
                                 Bar { frac: (root.d?.battery?.percent ?? 0) / 100; tint: Theme.secondary }
                                 Label { visible: root.d?.battery?.health != null; color: Theme.subtext
-                                        text: "Health " + root.d?.battery?.health + "% of design capacity" + (root.d?.battery?.cycles ? "   ·   " + root.d.battery.cycles + " cycles" : "") }
+                                        text: I18n.t("Health ") + root.d?.battery?.health + I18n.t("% of design capacity") + (root.d?.battery?.cycles ? "   ·   " + root.d.battery.cycles + I18n.t(" cycles") : "") }
                             }
                             Card {
                                 visible: !!root.d?.gpu; heading: "GPU"
-                                Label { text: (root.d?.gpu?.busy ?? 0) + "%   ·   VRAM " + root.gb(root.d?.gpu?.vram_used ?? 0) + " / " + root.gb(root.d?.gpu?.vram_total ?? 0) + " GB" }
+                                Label { text: (root.d?.gpu?.busy ?? 0) + I18n.t("%   ·   VRAM ") + root.gb(root.d?.gpu?.vram_used ?? 0) + " / " + root.gb(root.d?.gpu?.vram_total ?? 0) + " GB" }
                                 Graph { Layout.fillWidth: true; Layout.preferredHeight: 50; values: root.gpuHist; color: Theme.tertiary }
                             }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true; Layout.preferredWidth: 1; Layout.alignment: Qt.AlignTop; spacing: 10
                             Card {
-                                heading: "NETWORK"
+                                heading: I18n.t("NETWORK")
                                 Label { text: "↓ " + root.human(root.d?.net.rx ?? 0) + "     ↑ " + root.human(root.d?.net.tx ?? 0) }
                                 Graph { Layout.fillWidth: true; Layout.preferredHeight: 50; values: root.netHist
                                         maxValue: Math.max(102400, Math.max.apply(null, root.netHist.concat([1]))); color: Theme.secondary }
                             }
                             Card {
-                                visible: (root.d?.temps?.length ?? 0) > 0; heading: "TEMPERATURES"
+                                visible: (root.d?.temps?.length ?? 0) > 0; heading: I18n.t("TEMPERATURES")
                                 Repeater { model: (root.d?.temps ?? []).slice(0, 5)
                                     RowLayout { required property var modelData; Layout.fillWidth: true
                                         Label { text: modelData.label; color: Theme.subtext; elide: Text.ElideRight; Layout.fillWidth: true }
                                         Label { text: modelData.c.toFixed(0) + "°C"; color: modelData.c > 85 ? Theme.error : Theme.text } } }
                             }
                             Card {
-                                heading: "DISKS"
+                                heading: I18n.t("DISKS")
                                 Repeater { model: root.d?.disks ?? []
                                     ColumnLayout { required property var modelData; Layout.fillWidth: true; spacing: 3
                                         Label { text: modelData.mount + "   " + modelData.used + " / " + modelData.total + " GB" }
                                         Bar { frac: modelData.used / Math.max(1, modelData.total); tint: Theme.tertiary } } }
                             }
                             Card {
-                                heading: "BUSIEST PROCESSES"
+                                heading: I18n.t("BUSIEST PROCESSES")
                                 Repeater { model: root.d?.procs ?? []
                                     RowLayout { required property var modelData; Layout.fillWidth: true
                                         Label { text: modelData.name; elide: Text.ElideRight; Layout.fillWidth: true }

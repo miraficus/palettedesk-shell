@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Hyprland
 import qs.services
@@ -50,12 +51,12 @@ ColumnLayout {
     }
 
     Text {
-        text: "Displays"
+        text: I18n.t("Displays")
         color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 8; font.weight: Font.Bold
     }
     Text {
         Layout.fillWidth: true; wrapMode: Text.WordWrap
-        text: "Resolution, position, scale and rotation for each monitor. Changes apply immediately and revert after 15 seconds unless you keep them."
+        text: I18n.t("Resolution, position, scale and rotation for each monitor. Changes apply immediately and revert after 15 seconds unless you keep them.")
         color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1
     }
 
@@ -70,17 +71,17 @@ ColumnLayout {
             anchors.fill: parent; anchors.margins: 12; spacing: 12
             Text {
                 Layout.fillWidth: true
-                text: "Keep these display settings? Reverting in " + page.countdown + " s"
+                text: I18n.t("Keep these display settings? Reverting in ") + page.countdown + " s"
                 color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize
             }
             Rectangle {
                 width: 70; height: 30; radius: 15; color: Theme.primary
-                Text { anchors.centerIn: parent; text: "Keep"; color: Theme.textOnPrimary; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1; font.weight: Font.DemiBold }
+                Text { anchors.centerIn: parent; text: I18n.t("Keep"); color: Theme.textOnPrimary; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1; font.weight: Font.DemiBold }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.keep() }
             }
             Rectangle {
                 width: 90; height: 30; radius: 15; color: Theme.surfaceContainerHigh
-                Text { anchors.centerIn: parent; text: "Revert now"; color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
+                Text { anchors.centerIn: parent; text: I18n.t("Revert now"); color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.revert() }
             }
         }
@@ -98,8 +99,8 @@ ColumnLayout {
             title: modelData.name + (modelData.description ? "  ·  " + modelData.description : "")
 
             SettingRow {
-                label: "Resolution and refresh rate"
-                description: "Now " + page.ipc(card.modelData).width + "x" + page.ipc(card.modelData).height
+                label: I18n.t("Resolution and refresh rate")
+                description: I18n.t("Now ") + page.ipc(card.modelData).width + "x" + page.ipc(card.modelData).height
                              + " at " + Number(page.ipc(card.modelData).refreshRate ?? 0).toFixed(0) + " Hz"
                 Item {
                     id: wrap
@@ -128,7 +129,7 @@ ColumnLayout {
                 }
             }
             SettingRow {
-                label: "Scale"
+                label: I18n.t("Scale")
                 Segmented {
                     current: card.c.scale
                     onPicked: v => page.change(card.modelData, { scale: v })
@@ -137,7 +138,7 @@ ColumnLayout {
                 }
             }
             SettingRow {
-                label: "Rotation"
+                label: I18n.t("Rotation")
                 Segmented {
                     current: card.c.transform
                     onPicked: v => page.change(card.modelData, { transform: v })
@@ -146,8 +147,8 @@ ColumnLayout {
             }
             SettingRow {
                 visible: card.index > 0
-                label: "Position"
-                description: "Relative to " + (page.mons[0]?.name ?? "the first monitor")
+                label: I18n.t("Position")
+                description: I18n.t("Relative to ") + (page.mons[0]?.name ?? I18n.t("the first monitor"))
                 Segmented {
                     current: ""
                     onPicked: v => {
@@ -157,13 +158,13 @@ ColumnLayout {
                                       above: { x: rc.x, y: rc.y - me.h }, below: { x: rc.x, y: rc.y + rs.h } }[v];
                         page.change(card.modelData, pos);
                     }
-                    options: [{ label: "Left of", value: "left" }, { label: "Right of", value: "right" },
-                              { label: "Above", value: "above" }, { label: "Below", value: "below" }]
+                    options: [{ label: I18n.t("Left of"), value: "left" }, { label: I18n.t("Right of"), value: "right" },
+                              { label: I18n.t("Above"), value: "above" }, { label: I18n.t("Below"), value: "below" }]
                 }
             }
             SettingRow {
-                label: "Enabled"
-                description: page.mons.length < 2 ? "The only monitor can't be turned off" : "Turn this monitor off"
+                label: I18n.t("Enabled")
+                description: page.mons.length < 2 ? I18n.t("The only monitor can't be turned off") : I18n.t("Turn this monitor off")
                 Toggle {
                     checked: card.c.enabled !== false
                     enabled: page.mons.length > 1

@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.Notifications
@@ -101,7 +102,7 @@ Rectangle {
                 Layout.fillWidth: true
                 Text {
                     Layout.fillWidth: true
-                    text: card.notif?.appName || "Notification"
+                    text: card.notif?.appName || I18n.t("Notification")
                     elide: Text.ElideRight
                     color: card.critical ? Theme.error : Theme.primary
                     font.family: Theme.font

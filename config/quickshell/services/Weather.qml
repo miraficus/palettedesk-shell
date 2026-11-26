@@ -1,4 +1,5 @@
 pragma Singleton
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -17,12 +18,13 @@ Singleton {
 
     // WMO weather codes -> [description, nerd-font icon]
     function describe(code) {
-        const t = { 0: ["Clear", "󰖙"], 1: ["Mostly clear", "󰖕"], 2: ["Partly cloudy", "󰖕"], 3: ["Overcast", "󰖐"],
+        const t = { 0: ["Clear weather", "󰖙"], 1: ["Mostly clear", "󰖕"], 2: ["Partly cloudy", "󰖕"], 3: ["Overcast", "󰖐"],
                     45: ["Fog", "󰖑"], 48: ["Fog", "󰖑"], 51: ["Light drizzle", "󰖗"], 53: ["Drizzle", "󰖗"], 55: ["Heavy drizzle", "󰖗"],
                     61: ["Light rain", "󰖗"], 63: ["Rain", "󰖗"], 65: ["Heavy rain", "󰖖"], 71: ["Light snow", "󰖘"], 73: ["Snow", "󰖘"],
                     75: ["Heavy snow", "󰼶"], 80: ["Showers", "󰖗"], 81: ["Showers", "󰖗"], 82: ["Heavy showers", "󰖖"],
                     95: ["Thunderstorm", "󰖓"], 96: ["Thunderstorm", "󰖓"], 99: ["Thunderstorm", "󰖓"] };
-        return t[code] ?? ["Unknown", "󰖐"];
+        const [name, icon] = t[code] ?? ["Unknown", "󰖐"];
+        return [I18n.t(name), icon];
     }
 
     function refresh(force) {

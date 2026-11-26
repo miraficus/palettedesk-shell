@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
@@ -64,7 +65,7 @@ Scope {
                 Text {
                     id: hint
                     anchors.centerIn: parent
-                    text: "󰆍  Drag to draw a terminal   ·   Esc to cancel"
+                    text: I18n.t("󰆍  Drag to draw a terminal   ·   Esc to cancel")
                     color: Theme.text
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize
@@ -164,7 +165,7 @@ Scope {
                         anchors.centerIn: parent
                         text: preview.ok
                             ? `${Math.round(TermDraw.rw)} × ${Math.round(TermDraw.rh)}`
-                            : "too small"
+                            : I18n.t("too small")
                         color: Theme.background
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1

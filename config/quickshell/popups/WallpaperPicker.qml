@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -290,7 +291,7 @@ Scope {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !search.text
-                            text: "󰸉  Search " + root.all.length + " wallpapers: name, blue, dark, pastel, 4k, #ff8800, similar…"
+                            text: I18n.t("󰸉  Search ") + root.all.length + I18n.t(" wallpapers: name, blue, dark, pastel, 4k, #ff8800, similar…")
                             color: Theme.outline
                             font: search.font
                         }
@@ -365,7 +366,7 @@ Scope {
                     // indexing status
                     Text {
                         visible: root.indexing
-                        text: "󰔟 reading colors " + root.indexDone + "/" + root.indexTotal
+                        text: I18n.t("󰔟 reading colors ") + root.indexDone + "/" + root.indexTotal
                         color: Theme.outline
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 4
@@ -407,7 +408,7 @@ Scope {
                         Text {
                             id: simText
                             anchors.centerIn: parent
-                            text: "󰸌  Similar"
+                            text: I18n.t("󰸌  Similar")
                             color: simChip.sel ? Theme.textOnPrimary : Theme.text
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 2
@@ -449,7 +450,7 @@ Scope {
                         Text {
                             id: rText
                             anchors.centerIn: parent
-                            text: (chipR.modelData.name || "󰉋  All repos") + "  " + chipR.modelData.count
+                            text: (chipR.modelData.name || I18n.t("󰉋  All repos")) + "  " + chipR.modelData.count
                             color: chipR.sel ? Theme.textOnPrimary : Theme.text
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 3

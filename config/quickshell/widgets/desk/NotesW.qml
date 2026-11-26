@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -24,6 +25,6 @@ Item {
         selectionColor: Theme.primary
         font.family: Theme.font; font.pixelSize: Theme.fontSize
         onTextChanged: if (activeFocus) saveT.restart()
-        Text { visible: !edit.text && !edit.activeFocus; text: "Click to write a note…"; color: Theme.outline; font: edit.font }
+        Text { visible: !edit.text && !edit.activeFocus; text: I18n.t("Click to write a note…"); color: Theme.outline; font: edit.font }
     }
 }

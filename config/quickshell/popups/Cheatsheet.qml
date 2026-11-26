@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -24,20 +25,20 @@ Scope {
 
     // [{ group, items: [{ label, keys: ["SUPER", "Q"] }] }] with the current combos, filtered by the search text
     readonly property var groups: {
-        const q = query.trim().toLowerCase();
+        const q = I18n.searchText(query.trim());
         const order = [], map = {};
         const add = (g, label, combo) => {
             if (!combo) return;
-            if (q && !(label.toLowerCase().includes(q) || combo.toLowerCase().includes(q) || g.toLowerCase().includes(q))) return;
+            if (q && !(I18n.searchText(label).includes(q) || I18n.searchText(combo).includes(q) || I18n.searchText(g).includes(q))) return;
             if (!map[g]) { map[g] = []; order.push(g); }
             map[g].push({ label, keys: combo.split("+").map(k => k.trim()).filter(k => k).map(k => pretty[k.toUpperCase()] ?? k) });
         };
         for (const a of Settings.bindActions) add(a.group, a.label, Settings.bindFor(a.id));
-        add("Workspaces", "Go to workspace 1–10", "SUPER + 1…0");
-        add("Workspaces", "Move window to workspace 1–10", "SUPER + SHIFT + 1…0");
-        add("Mouse", "Move window", "SUPER + left drag");
-        add("Mouse", "Resize window", "SUPER + right drag");
-        add("Mouse", "Cycle workspaces", "SUPER + scroll");
+        add(I18n.t("Workspaces"), I18n.t("Go to workspace 1–10"), "SUPER + 1…0");
+        add(I18n.t("Workspaces"), I18n.t("Move window to workspace 1–10"), "SUPER + SHIFT + 1…0");
+        add(I18n.t("Mouse"), I18n.t("Move window"), I18n.t("SUPER + left drag"));
+        add(I18n.t("Mouse"), I18n.t("Resize window"), I18n.t("SUPER + right drag"));
+        add(I18n.t("Mouse"), I18n.t("Cycle workspaces"), I18n.t("SUPER + scroll"));
         return order.map(g => ({ group: g, items: map[g] }));
     }
 
@@ -60,7 +61,7 @@ Scope {
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 12
-                    Text { text: "󰌌  Keyboard shortcuts"; color: Theme.primary; font.family: Theme.font; font.pixelSize: Theme.fontSize + 4; font.bold: true }
+                    Text { text: I18n.t("󰌌  Keyboard shortcuts"); color: Theme.primary; font.family: Theme.font; font.pixelSize: Theme.fontSize + 4; font.bold: true }
                     Item { Layout.fillWidth: true }
                     Rectangle {
                         Layout.preferredWidth: 260
@@ -77,7 +78,7 @@ Scope {
                             clip: true
                             onTextChanged: root.query = text
                             Keys.onEscapePressed: root.open = false
-                            Text { visible: !search.text; text: "Filter…"; color: Theme.outline; font: search.font; anchors.verticalCenter: parent.verticalCenter }
+                            Text { visible: !search.text; text: I18n.t("Filter…"); color: Theme.outline; font: search.font; anchors.verticalCenter: parent.verticalCenter }
                         }
                     }
                 }
@@ -156,12 +157,12 @@ Scope {
                 }
                 Text {
                     visible: root.groups.length === 0
-                    text: "No shortcuts match."
+                    text: I18n.t("No shortcuts match.")
                     color: Theme.outline
                     font.family: Theme.font
                 }
                 Text {
-                    text: "Change any of these in Settings › Keybinds.   Esc to close."
+                    text: I18n.t("Change any of these in Settings › Keybinds.   Esc to close.")
                     color: Theme.subtext
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 3

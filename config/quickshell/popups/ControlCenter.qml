@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -68,7 +69,7 @@ Scope {
                     SystemClock { id: ccClock; precision: SystemClock.Minutes }
                     Text {
                         Layout.fillWidth: true
-                        text: Qt.formatDateTime(ccClock.date, "dddd, d MMMM")
+                        text: I18n.dateText(ccClock.date, "dddd, d MMMM")
                         color: Theme.text
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize + 1
@@ -151,8 +152,8 @@ Scope {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         icon: Notifs.dnd ? "󰂛" : "󰂚"
-                        title: "Do Not Disturb"
-                        subtitle: Notifs.dnd ? "On" : "Off"
+                        title: I18n.t("Do Not Disturb")
+                        subtitle: Notifs.dnd ? I18n.t("On") : I18n.t("Off")
                         active: Notifs.dnd
                         onClicked: Notifs.dnd = !Notifs.dnd
                     }
@@ -160,8 +161,8 @@ Scope {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         icon: Globals.keepAwake ? "󰅶" : "󰛊"
-                        title: "Keep awake"
-                        subtitle: Globals.keepAwake ? "No sleep or lock" : "Off"
+                        title: I18n.t("Keep awake")
+                        subtitle: Globals.keepAwake ? I18n.t("No sleep or lock") : I18n.t("Off")
                         active: Globals.keepAwake
                         onClicked: Globals.keepAwake = !Globals.keepAwake
                     }
@@ -171,7 +172,7 @@ Scope {
                         Layout.preferredWidth: 1
                         icon: Vpn.activeProfile ? "󰦝" : "󰦞"
                         title: "VPN"
-                        subtitle: Vpn.activeProfile ? Vpn.activeProfile.name : (Vpn.profiles[0]?.name ?? "Off")
+                        subtitle: Vpn.activeProfile ? Vpn.activeProfile.name : (Vpn.profiles[0]?.name ?? I18n.t("Off"))
                         active: !!Vpn.activeProfile
                         onClicked: Vpn.toggle()
                     }
@@ -179,8 +180,8 @@ Scope {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         icon: Settings.s.nightLight ? "󰖔" : "󰖙"
-                        title: "Night light"
-                        subtitle: Settings.s.nightLight ? Settings.s.nightTemp + " K" : "Off"
+                        title: I18n.t("Night light")
+                        subtitle: Settings.s.nightLight ? Settings.s.nightTemp + " K" : I18n.t("Off")
                         active: Settings.s.nightLight
                         onClicked: Settings.set("nightLight", !Settings.s.nightLight)
                     }
@@ -188,8 +189,8 @@ Scope {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         icon: Recorder.active ? "󰻃" : "󰑊"
-                        title: "Screen record"
-                        subtitle: Recorder.active ? "Recording " + Recorder.clock : "Tap to start"
+                        title: I18n.t("Screen record")
+                        subtitle: Recorder.active ? I18n.t("Recording ") + Recorder.clock : I18n.t("Tap to start")
                         active: Recorder.active
                         onClicked: { Globals.controlCenterOpen = false; Recorder.toggle(""); }
                     }
@@ -352,7 +353,7 @@ Scope {
                     Layout.fillWidth: true
                     Layout.topMargin: 2
                     Text {
-                        text: "Notifications"
+                        text: I18n.t("Notifications")
                         color: Theme.text
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize
@@ -377,7 +378,7 @@ Scope {
                     Item { Layout.fillWidth: true }
                     Text {
                         visible: Notifs.count > 0
-                        text: "Clear all"
+                        text: I18n.t("Clear all")
                         color: clearMouse.containsMouse ? Theme.primary : Theme.subtext
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1
@@ -397,7 +398,7 @@ Scope {
                     Layout.preferredHeight: 48
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    text: "󰂚  All caught up"
+                    text: I18n.t("󰂚  All caught up")
                     color: Theme.outline
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 1

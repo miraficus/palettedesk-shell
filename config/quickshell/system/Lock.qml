@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Services.Pam
@@ -138,7 +139,7 @@ Scope {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     visible: Settings.s.lockShowDate
-                    text: Qt.formatDateTime(clock.date, "dddd, d MMMM")
+                    text: I18n.dateText(clock.date, "dddd, d MMMM")
                     color: Theme.text
                     font.family: Theme.font
                     font.pixelSize: 20
@@ -208,7 +209,7 @@ Scope {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !input.text
-                            text: root.testMode ? "Test lock — unlocks in 15 s" : "Enter password"
+                            text: root.testMode ? I18n.t("Test lock — unlocks in 15 s") : I18n.t("Enter password")
                             color: Theme.outline
                             font: input.font
                         }
@@ -217,7 +218,7 @@ Scope {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: root.error
+                    text: I18n.t(root.error)
                     visible: root.error !== ""
                     color: Theme.error
                     font.family: Theme.font

@@ -1,3 +1,4 @@
+import qs.i18n
 import qs.services
 import QtQuick
 import QtQuick.Layouts
@@ -118,7 +119,7 @@ RowLayout {
             Text {
                 visible: kc.parts.length === 0
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Disabled"
+                text: I18n.t("Disabled")
                 color: Theme.outline
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 2
@@ -164,7 +165,7 @@ RowLayout {
             }
             Text {
                 anchors.centerIn: parent
-                text: "press a key…"
+                text: I18n.t("press a key…")
                 color: Theme.primary
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 2

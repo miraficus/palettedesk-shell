@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Widgets
@@ -47,7 +48,7 @@ Chip {
         anchors.verticalCenter: parent.verticalCenter
         width: Math.min(implicitWidth, Settings.s.titleMaxWidth)
         elide: Text.ElideRight
-        text: chip.active ? chip.win.title : "Desktop"
+        text: chip.active ? chip.win.title : I18n.t("Desktop")
         color: chip.active ? Theme.text : Theme.subtext
         font.family: Theme.font
         font.pixelSize: Theme.fontSize - 1

@@ -1,4 +1,5 @@
 pragma Singleton
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import QtQuick
@@ -15,6 +16,7 @@ Singleton {
     property alias s: adapter
 
     readonly property var defaults: ({
+            "uiLanguage": "system",
             "barOpacity": 0.35,
             "barVibrancy": 0,
             "panelOpacity": 0.5,
@@ -76,7 +78,7 @@ Singleton {
         "chipShape": "pill",
         "customModules": [],
         "desktopWidgets": [],
-        "autoRules": [{"id":"rule-battery","name":"Battery saver","enabled":false,"trigger":{"type":"battery","below":0},"action":{"settings":{"blurEnabled":false,"shadowEnabled":false,"animScale":0.5},"power":"power-saver"}},{"id":"rule-gaming","name":"Fullscreen / gaming","enabled":false,"trigger":{"type":"fullscreen"},"action":{"settings":{"blurEnabled":false},"dnd":true,"power":"performance"}},{"id":"rule-night","name":"Night light at night","enabled":false,"trigger":{"type":"time","from":"21:00","to":"06:00"},"action":{"settings":{"nightLight":true}}}],
+        "autoRules": [{"id":"rule-battery","name":I18n.t("Battery saver"),"enabled":false,"trigger":{"type":"battery","below":0},"action":{"settings":{"blurEnabled":false,"shadowEnabled":false,"animScale":0.5},"power":"power-saver"}},{"id":"rule-gaming","name":I18n.t("Fullscreen / gaming"),"enabled":false,"trigger":{"type":"fullscreen"},"action":{"settings":{"blurEnabled":false},"dnd":true,"power":"performance"}},{"id":"rule-night","name":I18n.t("Night light at night"),"enabled":false,"trigger":{"type":"time","from":"21:00","to":"06:00"},"action":{"settings":{"nightLight":true}}}],
         "hotCornersEnabled": false,
         "hotCornerDelay": 250,
         "hotCornerSize": 3,
@@ -395,10 +397,10 @@ Singleton {
 
     // full-screen shaders shipped in config/hypr/shaders (id = file name without .frag)
     readonly property var shaderList: [
-        { id: "", label: "None" }, { id: "grayscale", label: "Grayscale" }, { id: "sepia", label: "Sepia" },
-        { id: "vibrant", label: "Vibrant" }, { id: "crt", label: "Retro CRT" }, { id: "invert", label: "Invert" },
-        { id: "colorblind", label: "Color-blind aid" }, { id: "bloom", label: "Bloom" }, { id: "aberration", label: "Lens fringe" },
-        { id: "duotone", label: "Duotone" }, { id: "posterize", label: "Posterize" }, { id: "pixelate", label: "Pixelate" }
+        { id: "", label: I18n.t("None") }, { id: "grayscale", label: I18n.t("Grayscale") }, { id: "sepia", label: "Sepia" },
+        { id: "vibrant", label: I18n.t("Vibrant") }, { id: "crt", label: "Retro CRT" }, { id: "invert", label: I18n.t("Invert") },
+        { id: "colorblind", label: I18n.t("Color-blind aid") }, { id: "bloom", label: I18n.t("Bloom") }, { id: "aberration", label: I18n.t("Lens fringe") },
+        { id: "duotone", label: I18n.t("Duotone") }, { id: "posterize", label: I18n.t("Posterize") }, { id: "pixelate", label: I18n.t("Pixelate") }
     ]
 
     // setting key -> Hyprland option path
@@ -697,79 +699,79 @@ Singleton {
     // Hyprland action expression; `opts` an optional Lua options table.
     // Every bar module the layout editor can place (custom modules are appended by the panel).
     readonly property var barModuleCatalog: [
-        { id: "workspaces", icon: "󰍹", short: "Workspaces", name: "Workspaces" },
-        { id: "title",      icon: "󰖯", short: "Window title", name: "Window title" },
-        { id: "media",      icon: "󰎆", short: "Now playing", name: "Now playing" },
-        { id: "lyrics",     icon: "󰎈", short: "Lyrics", name: "Live lyrics" },
-        { id: "record",     icon: "󰑊", short: "Rec timer", name: "Recording timer (only while recording)" },
-        { id: "clock",      icon: "󰥔", short: "Clock", name: "Clock" },
-        { id: "tray",       icon: "󰀻", short: "Tray", name: "System tray" },
-        { id: "stats",      icon: "󰍛", short: "CPU & RAM", name: "CPU & RAM" },
-        { id: "kbd",        icon: "󰌌", short: "Keyboard", name: "Keyboard layout (only with several layouts)" },
-        { id: "status",     icon: "󰂚", short: "Status", name: "Status (control center)" },
-        { id: "launcher",   icon: "󰣇", short: "Launcher", name: "Launcher button" },
-        { id: "power",      icon: "󰐥", short: "Power", name: "Power button" },
+        { id: "workspaces", icon: "󰍹", short: I18n.t("Workspaces"), name: I18n.t("Workspaces") },
+        { id: "title",      icon: "󰖯", short: I18n.t("Window title"), name: I18n.t("Window title") },
+        { id: "media",      icon: "󰎆", short: I18n.t("Now playing"), name: I18n.t("Now playing") },
+        { id: "lyrics",     icon: "󰎈", short: I18n.t("Lyrics"), name: I18n.t("Live lyrics") },
+        { id: "record",     icon: "󰑊", short: I18n.t("Rec timer"), name: I18n.t("Recording timer (only while recording)") },
+        { id: "clock",      icon: "󰥔", short: I18n.t("Clock"), name: I18n.t("Clock") },
+        { id: "tray",       icon: "󰀻", short: I18n.t("Tray"), name: I18n.t("System tray") },
+        { id: "stats",      icon: "󰍛", short: I18n.t("CPU & RAM"), name: I18n.t("CPU & RAM") },
+        { id: "kbd",        icon: "󰌌", short: I18n.t("Keyboard"), name: I18n.t("Keyboard layout (only with several layouts)") },
+        { id: "status",     icon: "󰂚", short: I18n.t("Status"), name: I18n.t("Status (control center)") },
+        { id: "launcher",   icon: "󰣇", short: I18n.t("Launcher"), name: I18n.t("Launcher button") },
+        { id: "power",      icon: "󰐥", short: I18n.t("Power"), name: I18n.t("Power button") },
     ]
 
     readonly property var bindActions: [
-        { id: "terminal",      group: "Apps", label: "Terminal",                    def: "SUPER + RETURN",       lua: 'hl.dsp.exec_cmd("kitty")' },
-        { id: "terminal2",     group: "Apps", label: "Terminal (second key)",       def: "SUPER + T",            lua: 'hl.dsp.exec_cmd("kitty")' },
-        { id: "drawTerminal",  group: "Apps", label: "Draw a terminal",             def: "SUPER + SHIFT + RETURN", lua: 'hl.dsp.exec_cmd("qs ipc call termdraw arm")' },
-        { id: "files",         group: "Apps", label: "File manager",                def: "SUPER + E",            lua: 'hl.dsp.exec_cmd("thunar")' },
-        { id: "launcher",      group: "Apps", label: "App launcher",                def: "SUPER + SPACE",        lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
-        { id: "launcher2",     group: "Apps", label: "App launcher (second key)",   def: "SUPER + D",            lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
-        { id: "launcher3",     group: "Apps", label: "App launcher (third key)",    def: "SUPER + R",            lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
+        { id: "terminal",      group: I18n.t("Apps"), label: I18n.t("Terminal"),                    def: "SUPER + RETURN",       lua: 'hl.dsp.exec_cmd("kitty")' },
+        { id: "terminal2",     group: I18n.t("Apps"), label: I18n.t("Terminal (second key)"),       def: "SUPER + T",            lua: 'hl.dsp.exec_cmd("kitty")' },
+        { id: "drawTerminal",  group: I18n.t("Apps"), label: I18n.t("Draw a terminal"),             def: "SUPER + SHIFT + RETURN", lua: 'hl.dsp.exec_cmd("qs ipc call termdraw arm")' },
+        { id: "files",         group: I18n.t("Apps"), label: I18n.t("File manager"),                def: "SUPER + E",            lua: 'hl.dsp.exec_cmd("thunar")' },
+        { id: "launcher",      group: I18n.t("Apps"), label: I18n.t("App launcher"),                def: "SUPER + SPACE",        lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
+        { id: "launcher2",     group: I18n.t("Apps"), label: I18n.t("App launcher (second key)"),   def: "SUPER + D",            lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
+        { id: "launcher3",     group: I18n.t("Apps"), label: I18n.t("App launcher (third key)"),    def: "SUPER + R",            lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
 
-        { id: "wallpaper",     group: "Shell", label: "Wallpaper picker",           def: "SUPER + W",            lua: 'hl.dsp.exec_cmd("qs ipc call wallpaper toggle")' },
-        { id: "randomWall",    group: "Shell", label: "Random wallpaper",           def: "SUPER + SHIFT + W",    lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/set-wallpaper.sh")' },
-        { id: "controlCenter", group: "Shell", label: "Control center",             def: "SUPER + A",            lua: 'hl.dsp.exec_cmd("qs ipc call controlcenter toggle")' },
-        { id: "equalizer",     group: "Shell", label: "Equalizer",                  def: "SUPER + SHIFT + A",    lua: 'hl.dsp.exec_cmd("qs ipc call equalizer toggle")' },
-        { id: "settings",      group: "Shell", label: "Settings",                   def: "SUPER + COMMA",        lua: 'hl.dsp.exec_cmd("qs ipc call settings toggle")' },
-        { id: "cheatsheet",    group: "Shell", label: "Keybind cheatsheet",         def: "SUPER + SLASH",        lua: 'hl.dsp.exec_cmd("qs ipc call cheatsheet toggle")' },
-        { id: "clipboard",     group: "Shell", label: "Clipboard history",          def: "SUPER + V",            lua: 'hl.dsp.exec_cmd("qs ipc call clipboard toggle")' },
-        { id: "lock",          group: "Shell", label: "Lock screen",                def: "SUPER + L",            lua: 'hl.dsp.exec_cmd("qs ipc call lock lock")' },
-        { id: "power",         group: "Shell", label: "Power menu",                 def: "SUPER + SHIFT + E",    lua: 'hl.dsp.exec_cmd("qs ipc call power toggle")' },
+        { id: "wallpaper",     group: I18n.t("Shell"), label: I18n.t("Wallpaper picker"),           def: "SUPER + W",            lua: 'hl.dsp.exec_cmd("qs ipc call wallpaper toggle")' },
+        { id: "randomWall",    group: I18n.t("Shell"), label: I18n.t("Random wallpaper"),           def: "SUPER + SHIFT + W",    lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/set-wallpaper.sh")' },
+        { id: "controlCenter", group: I18n.t("Shell"), label: I18n.t("Control center"),             def: "SUPER + A",            lua: 'hl.dsp.exec_cmd("qs ipc call controlcenter toggle")' },
+        { id: "equalizer",     group: I18n.t("Shell"), label: I18n.t("Equalizer"),                  def: "SUPER + SHIFT + A",    lua: 'hl.dsp.exec_cmd("qs ipc call equalizer toggle")' },
+        { id: "settings",      group: I18n.t("Shell"), label: I18n.t("Settings"),                   def: "SUPER + COMMA",        lua: 'hl.dsp.exec_cmd("qs ipc call settings toggle")' },
+        { id: "cheatsheet",    group: I18n.t("Shell"), label: I18n.t("Keybind cheatsheet"),         def: "SUPER + SLASH",        lua: 'hl.dsp.exec_cmd("qs ipc call cheatsheet toggle")' },
+        { id: "clipboard",     group: I18n.t("Shell"), label: I18n.t("Clipboard history"),          def: "SUPER + V",            lua: 'hl.dsp.exec_cmd("qs ipc call clipboard toggle")' },
+        { id: "lock",          group: I18n.t("Shell"), label: I18n.t("Lock screen"),                def: "SUPER + L",            lua: 'hl.dsp.exec_cmd("qs ipc call lock lock")' },
+        { id: "power",         group: I18n.t("Shell"), label: I18n.t("Power menu"),                 def: "SUPER + SHIFT + E",    lua: 'hl.dsp.exec_cmd("qs ipc call power toggle")' },
 
-        { id: "close",         group: "Windows", label: "Close window",             def: "SUPER + Q",            lua: 'hl.dsp.window.close()' },
-        { id: "switcher",      group: "Windows", label: "Switch windows (Alt-Tab)",         def: "ALT + Tab",            lua: 'hl.dsp.exec_cmd("qs ipc call switcher next")' },
-        { id: "switcherPrev",  group: "Windows", label: "Switch windows backwards",         def: "ALT + SHIFT + Tab",    lua: 'hl.dsp.exec_cmd("qs ipc call switcher prev")' },
-        { id: "overview",      group: "Windows", label: "Workspace overview",               def: "SUPER + Tab",          lua: 'hl.dsp.exec_cmd("qs ipc call overview toggle")' },
-        { id: "fullscreen",    group: "Windows", label: "Fullscreen",               def: "SUPER + F",            lua: 'hl.dsp.window.fullscreen()' },
-        { id: "float",         group: "Windows", label: "Toggle floating",          def: "SUPER + SHIFT + V",    lua: 'hl.dsp.window.float({ action = "toggle" })' },
-        { id: "zoomOut",       group: "Windows", label: "Infinite desktop: zoom out",   def: "SUPER + MINUS",  lua: 'hl.dsp.exec_cmd("python3 -I ~/.config/quickshell/scripts/infinite-pan.py zoomout")' },
-        { id: "zoomIn",        group: "Windows", label: "Infinite desktop: zoom in",    def: "SUPER + EQUAL",  lua: 'hl.dsp.exec_cmd("python3 -I ~/.config/quickshell/scripts/infinite-pan.py zoomin")' },
-        { id: "panHome",       group: "Windows", label: "Infinite desktop: back to origin", def: "SUPER + HOME", lua: 'hl.dsp.exec_cmd("python3 -I ~/.config/quickshell/scripts/infinite-pan.py home")' },
-        { id: "pseudo",        group: "Windows", label: "Pseudo-tile",              def: "SUPER + P",            lua: 'hl.dsp.window.pseudo()' },
-        { id: "split",         group: "Windows", label: "Toggle split (dwindle)",   def: "SUPER + J",            lua: 'hl.dsp.layout("togglesplit")' },
-        { id: "special",       group: "Windows", label: "Show scratchpad",          def: "SUPER + S",            lua: 'hl.dsp.workspace.toggle_special("magic")' },
-        { id: "toSpecial",     group: "Windows", label: "Send window to scratchpad", def: "SUPER + SHIFT + S",   lua: 'hl.dsp.window.move({ workspace = "special:magic" })' },
+        { id: "close",         group: I18n.t("Windows"), label: I18n.t("Close window"),             def: "SUPER + Q",            lua: 'hl.dsp.window.close()' },
+        { id: "switcher",      group: I18n.t("Windows"), label: I18n.t("Switch windows (Alt-Tab)"),         def: "ALT + Tab",            lua: 'hl.dsp.exec_cmd("qs ipc call switcher next")' },
+        { id: "switcherPrev",  group: I18n.t("Windows"), label: I18n.t("Switch windows backwards"),         def: "ALT + SHIFT + Tab",    lua: 'hl.dsp.exec_cmd("qs ipc call switcher prev")' },
+        { id: "overview",      group: I18n.t("Windows"), label: I18n.t("Workspace overview"),               def: "SUPER + Tab",          lua: 'hl.dsp.exec_cmd("qs ipc call overview toggle")' },
+        { id: "fullscreen",    group: I18n.t("Windows"), label: I18n.t("Fullscreen"),               def: "SUPER + F",            lua: 'hl.dsp.window.fullscreen()' },
+        { id: "float",         group: I18n.t("Windows"), label: I18n.t("Toggle floating"),          def: "SUPER + SHIFT + V",    lua: 'hl.dsp.window.float({ action = "toggle" })' },
+        { id: "zoomOut",       group: I18n.t("Windows"), label: I18n.t("Infinite desktop: zoom out"),   def: "SUPER + MINUS",  lua: 'hl.dsp.exec_cmd("python3 -I ~/.config/quickshell/scripts/infinite-pan.py zoomout")' },
+        { id: "zoomIn",        group: I18n.t("Windows"), label: I18n.t("Infinite desktop: zoom in"),    def: "SUPER + EQUAL",  lua: 'hl.dsp.exec_cmd("python3 -I ~/.config/quickshell/scripts/infinite-pan.py zoomin")' },
+        { id: "panHome",       group: I18n.t("Windows"), label: I18n.t("Infinite desktop: back to origin"), def: "SUPER + HOME", lua: 'hl.dsp.exec_cmd("python3 -I ~/.config/quickshell/scripts/infinite-pan.py home")' },
+        { id: "pseudo",        group: I18n.t("Windows"), label: "Pseudo-tile",              def: "SUPER + P",            lua: 'hl.dsp.window.pseudo()' },
+        { id: "split",         group: I18n.t("Windows"), label: I18n.t("Toggle split (dwindle)"),   def: "SUPER + J",            lua: 'hl.dsp.layout("togglesplit")' },
+        { id: "special",       group: I18n.t("Windows"), label: I18n.t("Show scratchpad"),          def: "SUPER + S",            lua: 'hl.dsp.workspace.toggle_special("magic")' },
+        { id: "toSpecial",     group: I18n.t("Windows"), label: I18n.t("Send window to scratchpad"), def: "SUPER + SHIFT + S",   lua: 'hl.dsp.window.move({ workspace = "special:magic" })' },
 
-        { id: "focusLeft",     group: "Focus & move", label: "Focus left",          def: "SUPER + left",         lua: 'hl.dsp.focus({ direction = "left" })' },
-        { id: "focusRight",    group: "Focus & move", label: "Focus right",         def: "SUPER + right",        lua: 'hl.dsp.focus({ direction = "right" })' },
-        { id: "focusUp",       group: "Focus & move", label: "Focus up",            def: "SUPER + up",           lua: 'hl.dsp.focus({ direction = "up" })' },
-        { id: "focusDown",     group: "Focus & move", label: "Focus down",          def: "SUPER + down",         lua: 'hl.dsp.focus({ direction = "down" })' },
-        { id: "moveLeft",      group: "Focus & move", label: "Move window left",    def: "SUPER + SHIFT + left", lua: 'hl.dsp.window.move({ direction = "left" })' },
-        { id: "moveRight",     group: "Focus & move", label: "Move window right",   def: "SUPER + SHIFT + right", lua: 'hl.dsp.window.move({ direction = "right" })' },
-        { id: "moveUp",        group: "Focus & move", label: "Move window up",      def: "SUPER + SHIFT + up",   lua: 'hl.dsp.window.move({ direction = "up" })' },
-        { id: "moveDown",      group: "Focus & move", label: "Move window down",    def: "SUPER + SHIFT + down", lua: 'hl.dsp.window.move({ direction = "down" })' },
+        { id: "focusLeft",     group: I18n.t("Focus & move"), label: I18n.t("Focus left"),          def: "SUPER + left",         lua: 'hl.dsp.focus({ direction = "left" })' },
+        { id: "focusRight",    group: I18n.t("Focus & move"), label: I18n.t("Focus right"),         def: "SUPER + right",        lua: 'hl.dsp.focus({ direction = "right" })' },
+        { id: "focusUp",       group: I18n.t("Focus & move"), label: I18n.t("Focus up"),            def: "SUPER + up",           lua: 'hl.dsp.focus({ direction = "up" })' },
+        { id: "focusDown",     group: I18n.t("Focus & move"), label: I18n.t("Focus down"),          def: "SUPER + down",         lua: 'hl.dsp.focus({ direction = "down" })' },
+        { id: "moveLeft",      group: I18n.t("Focus & move"), label: I18n.t("Move window left"),    def: "SUPER + SHIFT + left", lua: 'hl.dsp.window.move({ direction = "left" })' },
+        { id: "moveRight",     group: I18n.t("Focus & move"), label: I18n.t("Move window right"),   def: "SUPER + SHIFT + right", lua: 'hl.dsp.window.move({ direction = "right" })' },
+        { id: "moveUp",        group: I18n.t("Focus & move"), label: I18n.t("Move window up"),      def: "SUPER + SHIFT + up",   lua: 'hl.dsp.window.move({ direction = "up" })' },
+        { id: "moveDown",      group: I18n.t("Focus & move"), label: I18n.t("Move window down"),    def: "SUPER + SHIFT + down", lua: 'hl.dsp.window.move({ direction = "down" })' },
 
-        { id: "shotRegion",    group: "Screenshots", label: "Screenshot a region",  def: "Print",                lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh region")' },
-        { id: "shotFull",      group: "Screenshots", label: "Screenshot the screen", def: "SHIFT + Print",       lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh full")' },
-        { id: "shotEdit",      group: "Screenshots", label: "Screenshot and annotate", def: "ALT + Print",       lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh edit")' },
-        { id: "colorPick",     group: "Screenshots", label: "Pick a color",        def: "SUPER + SHIFT + C",    lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/colorpick.sh")' },
-        { id: "ocr",           group: "Screenshots", label: "Copy text from the screen", def: "SUPER + SHIFT + O", lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/ocr.sh")' },
-        { id: "shotWindow",    group: "Screenshots", label: "Screenshot a window",  def: "SUPER + Print",        lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh window")' },
+        { id: "shotRegion",    group: I18n.t("Screenshots"), label: I18n.t("Screenshot a region"),  def: "Print",                lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh region")' },
+        { id: "shotFull",      group: I18n.t("Screenshots"), label: I18n.t("Screenshot the screen"), def: "SHIFT + Print",       lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh full")' },
+        { id: "shotEdit",      group: I18n.t("Screenshots"), label: I18n.t("Screenshot and annotate"), def: "ALT + Print",       lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh edit")' },
+        { id: "colorPick",     group: I18n.t("Screenshots"), label: I18n.t("Pick a color"),        def: "SUPER + SHIFT + C",    lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/colorpick.sh")' },
+        { id: "ocr",           group: I18n.t("Screenshots"), label: I18n.t("Copy text from the screen"), def: "SUPER + SHIFT + O", lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/ocr.sh")' },
+        { id: "shotWindow",    group: I18n.t("Screenshots"), label: I18n.t("Screenshot a window"),  def: "SUPER + Print",        lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh window")' },
 
-        { id: "recToggle",     group: "Screen recording", label: "Start / stop recording",       def: "CTRL + Print",   lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenrec.sh toggle")' },
-        { id: "recRegion",     group: "Screen recording", label: "Record a region",              def: "CTRL + ALT + Print", lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenrec.sh toggle region")' },
-        { id: "recFull",       group: "Screen recording", label: "Record the whole screen",      def: "CTRL + SHIFT + Print", lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenrec.sh toggle full")' }
+        { id: "recToggle",     group: I18n.t("Screen recording"), label: I18n.t("Start / stop recording"),       def: "CTRL + Print",   lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenrec.sh toggle")' },
+        { id: "recRegion",     group: I18n.t("Screen recording"), label: I18n.t("Record a region"),              def: "CTRL + ALT + Print", lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenrec.sh toggle region")' },
+        { id: "recFull",       group: I18n.t("Screen recording"), label: I18n.t("Record the whole screen"),      def: "CTRL + SHIFT + Print", lua: 'hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenrec.sh toggle full")' }
     ]
     // Binds in hyprland.lua that the page doesn't edit (shown for conflicts)
     readonly property var fixedBinds: {
         const out = [];
         for (let i = 1; i <= 10; i++) {
-            out.push({ combo: "SUPER + " + (i % 10), label: "Go to workspace " + i });
-            out.push({ combo: "SUPER + SHIFT + " + (i % 10), label: "Move window to workspace " + i });
+            out.push({ combo: "SUPER + " + (i % 10), label: I18n.t("Go to workspace ") + i });
+            out.push({ combo: "SUPER + SHIFT + " + (i % 10), label: I18n.t("Move window to workspace ") + i });
         }
         return out;
     }
@@ -1009,6 +1011,7 @@ Singleton {
 
         JsonAdapter {
             id: adapter
+            property string uiLanguage: "system"
             property real barOpacity: 0.35
             property real barVibrancy: 0
             property real panelOpacity: 0.5
@@ -1070,7 +1073,7 @@ Singleton {
             property string chipShape: "pill"
             property var customModules: ([])
             property var desktopWidgets: ([])
-            property var autoRules: ([{"id":"rule-battery","name":"Battery saver","enabled":false,"trigger":{"type":"battery","below":0},"action":{"settings":{"blurEnabled":false,"shadowEnabled":false,"animScale":0.5},"power":"power-saver"}},{"id":"rule-gaming","name":"Fullscreen / gaming","enabled":false,"trigger":{"type":"fullscreen"},"action":{"settings":{"blurEnabled":false},"dnd":true,"power":"performance"}},{"id":"rule-night","name":"Night light at night","enabled":false,"trigger":{"type":"time","from":"21:00","to":"06:00"},"action":{"settings":{"nightLight":true}}}])
+            property var autoRules: ([{"id":"rule-battery","name":I18n.t("Battery saver"),"enabled":false,"trigger":{"type":"battery","below":0},"action":{"settings":{"blurEnabled":false,"shadowEnabled":false,"animScale":0.5},"power":"power-saver"}},{"id":"rule-gaming","name":I18n.t("Fullscreen / gaming"),"enabled":false,"trigger":{"type":"fullscreen"},"action":{"settings":{"blurEnabled":false},"dnd":true,"power":"performance"}},{"id":"rule-night","name":I18n.t("Night light at night"),"enabled":false,"trigger":{"type":"time","from":"21:00","to":"06:00"},"action":{"settings":{"nightLight":true}}}])
             property bool hotCornersEnabled: false
             property int hotCornerDelay: 250
             property int hotCornerSize: 3

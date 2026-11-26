@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Networking
 import qs.services
@@ -50,7 +51,7 @@ ColumnLayout {
         }
         Text {
             visible: root.active && root.dev?.scannerEnabled && Networking.wifiEnabled
-            text: "scanning…"
+            text: I18n.t("scanning…")
             color: Theme.outline
             font.family: Theme.font
             font.pixelSize: Theme.fontSize - 3
@@ -68,9 +69,9 @@ ColumnLayout {
         Layout.preferredHeight: 40
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        text: root.dev === null ? "No Wi-Fi adapter"
-            : !Networking.wifiEnabled ? (Networking.wifiHardwareEnabled ? "Wi-Fi is off" : "Wi-Fi is blocked (airplane mode / hardware switch)")
-            : "Looking for networks…"
+        text: root.dev === null ? I18n.t("No Wi-Fi adapter")
+            : !Networking.wifiEnabled ? (Networking.wifiHardwareEnabled ? I18n.t("Wi-Fi is off") : I18n.t("Wi-Fi is blocked (airplane mode / hardware switch)"))
+            : I18n.t("Looking for networks…")
         color: Theme.outline
         font.family: Theme.font
         font.pixelSize: Theme.fontSize - 1
@@ -111,11 +112,11 @@ ColumnLayout {
             busy: net?.stateChanging ?? false
             error: failText !== ""
             subtitle: failText !== "" ? failText
-                : net?.state === ConnectionState.Connecting ? "Connecting…"
-                : net?.state === ConnectionState.Disconnecting ? "Disconnecting…"
-                : net?.connected ? "Connected"
-                : net?.known ? "Saved"
-                : root.secured(net) ? "" : "Open"
+                : net?.state === ConnectionState.Connecting ? I18n.t("Connecting…")
+                : net?.state === ConnectionState.Disconnecting ? I18n.t("Disconnecting…")
+                : net?.connected ? I18n.t("Connected")
+                : net?.known ? I18n.t("Saved")
+                : root.secured(net) ? "" : I18n.t("Open")
             actions: net?.connected ? [{ icon: "󰖪", tip: "Disconnect" }, { icon: "󰆴", tip: "Forget", danger: true }]
                    : net?.known ? [{ icon: "󰆴", tip: "Forget", danger: true }]
                    : []
@@ -193,7 +194,7 @@ ColumnLayout {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !psk.text
-                            text: "Password"
+                            text: I18n.t("Password")
                             color: Theme.outline
                             font: psk.font
                         }
@@ -224,7 +225,7 @@ ColumnLayout {
                     color: goMouse.containsMouse ? Theme.primary : Theme.alpha(Theme.primary, 0.8)
                     Text {
                         anchors.centerIn: parent
-                        text: "Join"
+                        text: I18n.t("Join")
                         color: Theme.textOnPrimary
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1

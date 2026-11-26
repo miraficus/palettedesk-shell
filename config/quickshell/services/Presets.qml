@@ -1,4 +1,5 @@
 pragma Singleton
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import QtQuick
@@ -56,7 +57,7 @@ Singleton {
     readonly property var builtinSpecs: [
         {
             name: "Frosted Glass", icon: "󰂵",
-            description: "Deep blur, floating pill bar, soft round windows",
+            description: I18n.t("Deep blur, floating pill bar, soft round windows"),
             wallpaper: "DenverCoder1-minimalistic-wallpaper-collection/images/denis-istomin-midnight-gazing.png",
             colors: ["#4359aa", "#b997f2", "#ebd3fb"],
             set: { colorScheme: "scheme-vibrant", barOpacity: 0.25, panelOpacity: 0.45, terminalOpacity: 0.6,
@@ -64,7 +65,7 @@ Singleton {
         },
         {
             name: "Mocha Islands", icon: "󰄛",
-            description: "Separate glass islands, big gaps, launcher docked at the bottom",
+            description: I18n.t("Separate glass islands, big gaps, launcher docked at the bottom"),
             wallpaper: "orangci-walls-catppuccin-mocha/dominik-mayer-10.jpg",
             colors: ["#363949", "#5f6572", "#ccd5d1"],
             set: { barStyle: "islands", barHeight: 40, barFollowGaps: false, barMargin: 6, rounding: 16, gapsIn: 8, gapsOut: 16,
@@ -73,7 +74,7 @@ Singleton {
         },
         {
             name: "Gruvbox Workshop", icon: "󰌢",
-            description: "Warm and solid: attached bar, master layout, tight gaps",
+            description: I18n.t("Warm and solid: attached bar, master layout, tight gaps"),
             wallpaper: "AngelJumbo-gruvbox-wallpapers/wallpapers/mix/desk-gruvbox-material.jpg",
             colors: ["#705c4b", "#ad8f76", "#46423e"],
             set: { colorScheme: "scheme-fidelity", barStyle: "attached", barHeight: 34, chipShape: "rounded", chipStyle: "outlined",
@@ -84,7 +85,7 @@ Singleton {
         },
         {
             name: "Nordic Taskbar", icon: "󰖲",
-            description: "Cool and quiet: bottom bar with the clock on the right, thin borders",
+            description: I18n.t("Cool and quiet: bottom bar with the clock on the right, thin borders"),
             wallpaper: "linuxdotexe-nordic-wallpapers/wallpapers/nord_valley.png",
             colors: ["#414e60", "#91bbc0", "#d3dce5"],
             set: { colorScheme: "scheme-neutral", barPosition: "bottom", barStyle: "attached", barHeight: 36, chipStyle: "flat", chipShape: "rounded",
@@ -95,7 +96,7 @@ Singleton {
         },
         {
             name: "Everforest Zen", icon: "󰐅",
-            description: "Scrolling columns, dimmed inactive windows, slow gentle motion",
+            description: I18n.t("Scrolling columns, dimmed inactive windows, slow gentle motion"),
             wallpaper: "Apeiros-46B-everforest-walls/nature/mist_forest_1.png",
             colors: ["#2c353b", "#506057", "#4b5a56"],
             set: { colorScheme: "scheme-content", layout: "scrolling", rounding: 10, gapsIn: 6, gapsOut: 14, borderSize: 1,
@@ -105,7 +106,7 @@ Singleton {
         },
         {
             name: "Rosé Pine Soft", icon: "󰧱",
-            description: "Extra-round squircles, outlined chips, floating bar at the bottom",
+            description: I18n.t("Extra-round squircles, outlined chips, floating bar at the bottom"),
             wallpaper: "rose-pine-wallpapers/illustration/leafy.png",
             colors: ["#191724", "#484558", "#474057"],
             set: { barPosition: "bottom", chipStyle: "outlined", rounding: 20, roundingPower: 4.0, gapsIn: 6, gapsOut: 12,
@@ -114,7 +115,7 @@ Singleton {
         },
         {
             name: "Pixel Den", icon: "󰊴",
-            description: "Square corners, chunky borders, no blur. Made for pixel art",
+            description: I18n.t("Square corners, chunky borders, no blur. Made for pixel art"),
             wallpaper: "AngelJumbo-gruvbox-wallpapers/wallpapers/pixelart/girl-reading-book.png",
             colors: ["#50372b", "#c78e4a", "#2f302a"],
             set: { colorScheme: "scheme-fidelity", barStyle: "attached", barHeight: 36, chipShape: "square", rounding: 0, shellRadius: 2,
@@ -124,7 +125,7 @@ Singleton {
         },
         {
             name: "Mono Focus", icon: "󰈈",
-            description: "Black and white, no gaps, no effects, fast animations",
+            description: I18n.t("Black and white, no gaps, no effects, fast animations"),
             wallpaper: "whoisYoges-lwalpapers/wallpapers/b-065.jpg",
             colors: ["#0b0b0b", "#555555", "#bbbbbb"],
             set: { colorScheme: "scheme-monochrome", barStyle: "attached", barHeight: 30, chipStyle: "flat", chipShape: "square",
@@ -136,7 +137,7 @@ Singleton {
         },
         {
             name: "Neon Transit", icon: "󰔬",
-            description: "Animated pixel city, vivid colors, fast glowing borders",
+            description: I18n.t("Animated pixel city, vivid colors, fast glowing borders"),
             wallpaper: "Animated/elapse-d-foo-Wallpaper-Feh-Gif/gif/trains.gif",
             colors: ["#364798", "#845ed7", "#c9b8ff"],
             set: { colorScheme: "scheme-vibrant", barStyle: "islands", barFollowGaps: false, barMargin: 6, chipShape: "rounded",
@@ -147,7 +148,7 @@ Singleton {
         // ---- the second collection: each one leans on the newer bar / panel / border / finish options ----
         {
             name: "Neon Cyberpunk", icon: "󰚌", isNew: true,
-            description: "Glowing neon chips with rainbow accents, hot borders, bloom over a wet night city",
+            description: I18n.t("Glowing neon chips with rainbow accents, hot borders, bloom over a wet night city"),
             wallpaper: "DenverCoder1-minimalistic-wallpaper-collection/images/wp5102649-neon-retro-city-ps4-wallpapers.png",
             colors: ["#73d7d0", "#eeb8ca", "#eab6e5"],
             set: { colorScheme: "scheme-expressive", barStyle: "islands", barFollowGaps: false, barMargin: 6, barHeight: 38, barOpacity: 0.22,
@@ -163,7 +164,7 @@ Singleton {
         },
         {
             name: "Glass Aurora", icon: "󱠃", isNew: true,
-            description: "Frosted chips, gradient borders and high-vibrancy glass under northern lights",
+            description: I18n.t("Frosted chips, gradient borders and high-vibrancy glass under northern lights"),
             wallpaper: "JaKooLit-Wallpaper-Bank/wallpapers/Northern Lights3.png",
             colors: ["#00e297", "#a2d0c2", "#8cd3cf"],
             set: { colorScheme: "scheme-vibrant", barOpacity: 0.16, barVibrancy: 0.4, barHeight: 40, chipEffect: "glass", chipAccent: "gradient", chipGlow: 0.15,
@@ -177,7 +178,7 @@ Singleton {
         },
         {
             name: "Paper Light", icon: "󰈙", isNew: true,
-            description: "A bright, calm light theme: flat cards, underline chips, soft long shadows",
+            description: I18n.t("A bright, calm light theme: flat cards, underline chips, soft long shadows"),
             wallpaper: "DenverCoder1-minimalistic-wallpaper-collection/images/chrisostrowski-the-esteemed-palace-light.jpg",
             colors: ["#125f98", "#4b6078", "#7b488a"],
             set: { colorScheme: "scheme-content", colorMode: "light", barOpacity: 0.8, panelOpacity: 0.88, terminalOpacity: 0.94, barSheen: false,
@@ -191,7 +192,7 @@ Singleton {
         },
         {
             name: "Terminal Mono", icon: "󰆍", isNew: true,
-            description: "Square, tight and monochrome: bracket chips, bar meters, caps titles, no frills",
+            description: I18n.t("Square, tight and monochrome: bracket chips, bar meters, caps titles, no frills"),
             wallpaper: "vyrx-dev-Wallpapers/monochrome/a_hallway_with_lights_on_the_ceiling.png",
             colors: ["#ffffff", "#c6c6c6", "#e2e2e2"],
             set: { colorScheme: "scheme-monochrome", barStyle: "attached", barHeight: 28, barDensity: "compact", barOpacity: 0.9, barSheen: false, barShadow: false,
@@ -207,7 +208,7 @@ Singleton {
         },
         {
             name: "Sakura Zen", icon: "󰉊", isNew: true,
-            description: "Soft pink pastels, kanji numerals, squircle everything and slow, gentle motion",
+            description: I18n.t("Soft pink pastels, kanji numerals, squircle everything and slow, gentle motion"),
             wallpaper: "JaKooLit-Wallpaper-Bank/wallpapers/River-Moutains-Cherry-Blosums.png",
             colors: ["#f4a3bb", "#dbb9f9", "#ffb1c7"],
             set: { colorScheme: "scheme-fruit-salad", colorSeed: "#f2a0b8", lookAccent: "#f4a3bb", lookTint: "#ffc6d6", lookTintAmount: 0.12, barOpacity: 0.3, barHeight: 40, barDensity: "spacious",
@@ -223,7 +224,7 @@ Singleton {
         },
         {
             name: "Synthwave Sunset", icon: "󰖙", isNew: true,
-            description: "Gradient bar and chips, an animated neon edge, magenta glow and a duotone wash",
+            description: I18n.t("Gradient bar and chips, an animated neon edge, magenta glow and a duotone wash"),
             wallpaper: "D3Ext-aesthetic-wallpapers/images/cyberpunk_car.png",
             colors: ["#ffade1", "#eeb8cb", "#ffb2be"],
             set: { colorScheme: "scheme-vibrant", barOpacity: 0.25, barFill: "gradient", barEdge: "animated", barEdgeWidth: 2, chipEffect: "gradient", chipAccent: "gradient", chipGlow: 0.3,
@@ -236,7 +237,7 @@ Singleton {
         },
         {
             name: "Brutalist", icon: "󰟶", isNew: true,
-            description: "Raw concrete: thick borders, hard offset shadows, square corners, zero blur",
+            description: I18n.t("Raw concrete: thick borders, hard offset shadows, square corners, zero blur"),
             wallpaper: "vyrx-dev-Wallpapers/monochrome/a_black_and_white_building_with_a_fire_escape.jpg",
             colors: ["#ffffff", "#c6c6c6", "#e2e2e2"],
             set: { colorScheme: "scheme-monochrome", barStyle: "attached", barHeight: 38, barOpacity: 1, barSheen: false, barBorder: true, barShadow: false, barEdge: "line", barEdgeWidth: 4,
@@ -251,7 +252,7 @@ Singleton {
         },
         {
             name: "Shinigami", icon: "󰯈", isNew: true,
-            description: "Death Note: blood red on black. Bar at the bottom, square corners, no blur, a hard red edge on everything",
+            description: I18n.t("Death Note: blood red on black. Bar at the bottom, square corners, no blur, a hard red edge on everything"),
             wallpaper: "wallhaven-deathnote/wallhaven-9d1qzw.png",
             colors: ["#c8102e", "#1a0507", "#f2e9e9"],
             set: { colorScheme: "scheme-fidelity", colorSeed: "#c8102e", lookAccent: "#e01b34", colorMode: "dark", barPosition: "bottom", barStyle: "attached", barHeight: 34, barOpacity: 0.96, barSheen: false,
@@ -268,7 +269,7 @@ Singleton {
         },
         {
             name: "Tokyo Night", icon: "󰖔", isNew: true,
-            description: "Indigo night city: floating bar, soft rounded windows, calm blue and violet accents",
+            description: I18n.t("Indigo night city: floating bar, soft rounded windows, calm blue and violet accents"),
             wallpaper: "dharmx-walls/digital/a_car_parked_in_a_field_with_trees_and_a_crescent_moon_in_the_sky.png",
             colors: ["#1a1b26", "#7aa2f7", "#bb9af7"],
             set: { colorScheme: "scheme-tonal-spot", colorSeed: "#7aa2f7", lookAccent: "#7aa2f7", colorMode: "dark",
@@ -279,7 +280,7 @@ Singleton {
         },
         {
             name: "Dracula", icon: "󰭟", isNew: true,
-            description: "Purple, pink and a dark slate base: rounded outlined chips, bar on top, classic and loud",
+            description: I18n.t("Purple, pink and a dark slate base: rounded outlined chips, bar on top, classic and loud"),
             wallpaper: "saint-13-Linux_Dynamic_Wallpapers/Dynamic_Wallpapers/Monterey/Monterey07.jpg",
             colors: ["#282a36", "#bd93f9", "#ff79c6"],
             set: { colorScheme: "scheme-fidelity", colorSeed: "#bd93f9", lookAccent: "#bd93f9", colorMode: "dark",
@@ -290,7 +291,7 @@ Singleton {
         },
         {
             name: "Solarized Dark", icon: "󰖙", isNew: true,
-            description: "Low-contrast teal and blue: attached flat bar, square-ish corners, text stats, no blur, no fuss",
+            description: I18n.t("Low-contrast teal and blue: attached flat bar, square-ish corners, text stats, no blur, no fuss"),
             wallpaper: "dharmx-walls/solarized/a_planet_in_space_with_clouds.jpg",
             colors: ["#002b36", "#268bd2", "#2aa198"],
             set: { colorScheme: "scheme-fidelity", colorSeed: "#268bd2", lookAccent: "#2aa198", colorMode: "dark",
@@ -302,7 +303,7 @@ Singleton {
         },
         {
             name: "Kanagawa", icon: "󰖌", isNew: true,
-            description: "Ink-wash indigo with warm gold: quiet floating bar at the bottom, generous gaps, unhurried animations",
+            description: I18n.t("Ink-wash indigo with warm gold: quiet floating bar at the bottom, generous gaps, unhurried animations"),
             wallpaper: "dharmx-walls/painting/a_bridge_with_a_view_of_a_city.jpg",
             colors: ["#1f1f28", "#7e9cd8", "#e6c384"],
             set: { colorScheme: "scheme-content", colorSeed: "#7e9cd8", lookAccent: "#e6c384", colorMode: "dark",
@@ -313,7 +314,7 @@ Singleton {
         },
         {
             name: "Backrooms", icon: "󰀙", isNew: true,
-            description: "Fluorescent yellow carpet and damp wallpaper: flat, humming, slightly wrong. Grainy, no animation to speak of",
+            description: I18n.t("Fluorescent yellow carpet and damp wallpaper: flat, humming, slightly wrong. Grainy, no animation to speak of"),
             wallpaper: "wallhaven-liminal/wallhaven-mlgzp1.png",
             colors: ["#d9c45a", "#3a3216", "#efe7b8"],
             set: { colorScheme: "scheme-content", colorSeed: "#d9c45a", lookAccent: "#e3cf5c", lookSaturation: 0.85, colorMode: "dark",
@@ -330,7 +331,7 @@ Singleton {
         },
         {
             name: "Poolrooms", icon: "󰖌", isNew: true,
-            description: "Endless tiled pools in aqua: glassy floating islands, slow water-like motion, cold teal glow",
+            description: I18n.t("Endless tiled pools in aqua: glassy floating islands, slow water-like motion, cold teal glow"),
             wallpaper: "wallhaven-liminal/wallhaven-gpgop3.png",
             colors: ["#3fb8b0", "#06201f", "#c9f2ee"],
             set: { colorScheme: "scheme-tonal-spot", colorSeed: "#2fb5ad", lookAccent: "#45d0c6", colorMode: "dark",
@@ -350,7 +351,7 @@ Singleton {
         },
         {
             name: "Dreamcore", icon: "󰮯", isNew: true,
-            description: "Pastel nostalgia: pink and lavender haze, huge bubbly corners, bloom, bouncy everything",
+            description: I18n.t("Pastel nostalgia: pink and lavender haze, huge bubbly corners, bloom, bouncy everything"),
             wallpaper: "wallhaven-dreamcore/wallhaven-ym2k6k.jpg",
             colors: ["#e68fd0", "#f9e1ee", "#b79af0"],
             set: { colorScheme: "scheme-fruit-salad", colorSeed: "#e68fd0", lookAccent: "#f08fd6", lookTint: "#ffd1ee", lookTintAmount: 0.1, colorMode: "dark",
@@ -370,7 +371,7 @@ Singleton {
         },
         {
             name: "Midnight Seance", icon: "󱓞", isNew: true,
-            description: "Ultraviolet on pitch black: tall sharp bar, thin violet outlines, neon glow, rotating border, fast and hard",
+            description: I18n.t("Ultraviolet on pitch black: tall sharp bar, thin violet outlines, neon glow, rotating border, fast and hard"),
             wallpaper: "wallhaven-dreamcore/wallhaven-l8kw5p.png",
             colors: ["#a526d6", "#05000a", "#e97ff5"],
             set: { colorScheme: "scheme-vibrant", colorSeed: "#8a1fd1", lookAccent: "#c04cff", colorMode: "dark",
@@ -389,7 +390,7 @@ Singleton {
         },
         {
             name: "Deep Ocean", icon: "󰖌", isNew: true,
-            description: "Calm blues, a faint blue glow and long, slow, unhurried animations",
+            description: I18n.t("Calm blues, a faint blue glow and long, slow, unhurried animations"),
             wallpaper: "DenverCoder1-minimalistic-wallpaper-collection/images/chilledcow-kupla-kingdom-in-blue.jpg",
             colors: ["#a0cafd", "#bac8db", "#d6bee5"],
             set: { colorScheme: "scheme-tonal-spot", colorSeed: "#2f80c8", lookTint: "#0a3a6b", lookTintAmount: 0.08, barOpacity: 0.28, chipEffect: "soft", chipGlow: 0.2, wsStyle: "dots", wsIndicator: "glow",
@@ -402,7 +403,7 @@ Singleton {
         },
         {
             name: "Retro CRT", icon: "󰍹", isNew: true,
-            description: "Amber phosphor: scanlines, grain and vignette, bracket chips and glowing edges",
+            description: I18n.t("Amber phosphor: scanlines, grain and vignette, bracket chips and glowing edges"),
             wallpaper: "JaKooLit-Wallpaper-Bank/wallpapers/Arcade_decay_red.png",
             colors: ["#ffd597", "#ecbf7e", "#a1e5ff"],
             set: { colorScheme: "scheme-fidelity", colorSeed: "#ffb000", barStyle: "attached", barHeight: 32, barDensity: "compact", barOpacity: 0.85, chipShape: "square", chipEffect: "bracket", chipHover: "none",
@@ -417,7 +418,7 @@ Singleton {
         },
         {
             name: "Minimal Dock", icon: "󰍜", isNew: true,
-            description: "A thin attached bar with dock flares, flat chips and a bottom launcher: calm and tidy",
+            description: I18n.t("A thin attached bar with dock flares, flat chips and a bottom launcher: calm and tidy"),
             wallpaper: "DenverCoder1-minimalistic-wallpaper-collection/images/dalle2-minimalistic-colorful-flat-mountain-landscape.png",
             colors: ["#c3c6d6", "#c5c6d0", "#c0c6dc"],
             set: { colorScheme: "scheme-neutral", barStyle: "attached", barFlares: true, barHeight: 32, barDensity: "compact", barOpacity: 0.78, barSheen: false, barEdge: "line", barEdgeWidth: 1,

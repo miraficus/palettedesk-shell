@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -108,7 +109,7 @@ Scope {
 
                         Text {
                             visible: !search.text
-                            text: root.entries.length ? `Search ${root.entries.length} clipboard entries…` : "Clipboard is empty"
+                            text: root.entries.length ? `Search ${root.entries.length} clipboard entries…` : I18n.t("Clipboard is empty")
                             color: Theme.outline
                             font: search.font
                         }
@@ -177,7 +178,7 @@ Scope {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: "Enter copy · Del remove · Esc close"
+                    text: I18n.t("Enter copy · Del remove · Esc close")
                     color: Theme.outline
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 2

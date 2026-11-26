@@ -1,3 +1,4 @@
+import qs.i18n
 import qs.services
 import QtQuick
 import QtQuick.Layouts
@@ -62,7 +63,7 @@ ColumnLayout {
         }
         Text {
             visible: cf.allowEmpty && cf.value !== ""
-            text: "Clear"; color: Theme.primary
+            text: I18n.t("Clear"); color: Theme.primary
             font.family: Theme.font; font.pixelSize: Theme.fontSize - 1
             MouseArea { anchors.fill: parent; anchors.margins: -6; cursorShape: Qt.PointingHandCursor; onClicked: cf.picked("") }
         }

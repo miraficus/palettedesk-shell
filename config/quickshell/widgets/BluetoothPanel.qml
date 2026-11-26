@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Bluetooth
 import qs.services
@@ -49,7 +50,7 @@ ColumnLayout {
         }
         Text {
             visible: root.adapter?.discovering ?? false
-            text: "searching…"
+            text: I18n.t("searching…")
             color: Theme.outline
             font.family: Theme.font
             font.pixelSize: Theme.fontSize - 3
@@ -92,11 +93,11 @@ ColumnLayout {
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 1
                 text: !prompt.p ? ""
-                    : prompt.p.kind === "confirm" ? "Does the device show this code?"
-                    : prompt.p.kind === "accept" ? "A device wants to pair. Allow it?"
-                    : prompt.p.kind === "display" ? "Type this code on the device, then press Enter:"
-                    : prompt.p.kind === "pin" ? "Enter the device's PIN (often 0000 or 1234):"
-                    : "Enter the passkey shown on the device:"
+                    : prompt.p.kind === "confirm" ? I18n.t("Does the device show this code?")
+                    : prompt.p.kind === "accept" ? I18n.t("A device wants to pair. Allow it?")
+                    : prompt.p.kind === "display" ? I18n.t("Type this code on the device, then press Enter:")
+                    : prompt.p.kind === "pin" ? I18n.t("Enter the device's PIN (often 0000 or 1234):")
+                    : I18n.t("Enter the passkey shown on the device:")
             }
             Text {
                 visible: prompt.p && prompt.p.code !== ""
@@ -136,7 +137,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignRight
                 spacing: 6
                 Repeater {
-                    model: [{ label: "Cancel", yes: false }, { label: prompt.p?.kind === "pin" || prompt.p?.kind === "passkey" ? "Pair" : "Yes, pair", yes: true }]
+                    model: [{ label: I18n.t("Cancel"), yes: false }, { label: prompt.p?.kind === "pin" || prompt.p?.kind === "passkey" ? I18n.t("Pair") : I18n.t("Yes, pair"), yes: true }]
                     Rectangle {
                         id: pbtn
                         required property var modelData
@@ -181,9 +182,9 @@ ColumnLayout {
         Layout.preferredHeight: 40
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        text: !root.adapter ? "Bluetooth service isn't running"
-            : !root.btOn ? "Bluetooth is off"
-            : "Looking for devices…"
+        text: !root.adapter ? I18n.t("Bluetooth service isn't running")
+            : !root.btOn ? I18n.t("Bluetooth is off")
+            : I18n.t("Looking for devices…")
         color: Theme.outline
         font.family: Theme.font
         font.pixelSize: Theme.fontSize - 1
@@ -220,12 +221,12 @@ ColumnLayout {
             title: dev?.name || dev?.deviceName || dev?.address || ""
             current: dev?.connected ?? false
             busy: (dev?.pairing ?? false) || connecting || disconnecting
-            subtitle: dev?.pairing ? "Pairing…"
-                : connecting ? "Connecting…"
-                : disconnecting ? "Disconnecting…"
-                : dev?.connected ? "Connected" + (dev?.batteryAvailable ? "  ·  󰁹 " + Math.round(dev?.battery * 100) + "%" : "")
-                : dev?.paired ? "Paired"
-                : "Click to pair"
+            subtitle: dev?.pairing ? I18n.t("Pairing…")
+                : connecting ? I18n.t("Connecting…")
+                : disconnecting ? I18n.t("Disconnecting…")
+                : dev?.connected ? I18n.t("Connected") + (dev?.batteryAvailable ? "  ·  󰁹 " + Math.round(dev?.battery * 100) + "%" : "")
+                : dev?.paired ? I18n.t("Paired")
+                : I18n.t("Click to pair")
             actions: dev?.connected ? [{ icon: "󰂲", tip: "Disconnect" }, { icon: "󰆴", tip: "Forget", danger: true }]
                    : dev?.paired ? [{ icon: "󰆴", tip: "Forget", danger: true }]
                    : dev?.pairing ? [{ icon: "󰜺", tip: "Cancel" }]

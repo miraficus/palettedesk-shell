@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -13,11 +14,11 @@ Scope {
     property int armed: -1
 
     readonly property var actions: [
-        { icon: "󰌾", name: "Lock",      confirm: false, run: () => Globals.lockRequested() },
-        { icon: "󰍃", name: "Log out",   confirm: true,  run: () => Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exit()"]) },
-        { icon: "󰤄", name: "Suspend",   confirm: false, run: () => Globals.suspend() },
-        { icon: "󰜉", name: "Reboot",    confirm: true,  run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
-        { icon: "󰐥", name: "Shut down", confirm: true,  run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
+        { icon: "󰌾", name: I18n.t("Lock"),      confirm: false, run: () => Globals.lockRequested() },
+        { icon: "󰍃", name: I18n.t("Log out"),   confirm: true,  run: () => Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exit()"]) },
+        { icon: "󰤄", name: I18n.t("Suspend"),   confirm: false, run: () => Globals.suspend() },
+        { icon: "󰜉", name: I18n.t("Reboot"),    confirm: true,  run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
+        { icon: "󰐥", name: I18n.t("Shut down"), confirm: true,  run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
     ]
 
     function close() { Globals.powerMenuOpen = false; }
@@ -121,7 +122,7 @@ Scope {
                 anchors.bottomMargin: 18
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: root.armed >= 0 ? `Press again to ${root.actions[root.armed].name.toLowerCase()}`
-                                      : "←/→ to choose · Enter to select · Esc to cancel"
+                                      : I18n.t("←/→ to choose · Enter to select · Esc to cancel")
                 color: root.armed >= 0 ? Theme.error : Theme.subtext
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 1

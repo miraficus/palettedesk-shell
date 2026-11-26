@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Services.Polkit
 import qs.services
@@ -73,7 +74,7 @@ Scope {
                         Layout.fillWidth: true
                         spacing: 2
                         Text {
-                            text: "Authentication required"
+                            text: I18n.t("Authentication required")
                             color: Theme.text
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize + 2
@@ -117,7 +118,7 @@ Scope {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !pass.text
-                            text: root.flow?.inputPrompt?.replace(/:\s*$/, "") || "Password"
+                            text: root.flow?.inputPrompt?.replace(/:\s*$/, "") || I18n.t("Password")
                             color: Theme.outline
                             font: pass.font
                         }
@@ -166,8 +167,8 @@ Scope {
                         }
                     }
 
-                    DialogButton { label: "Cancel"; onClicked: root.cancel() }
-                    DialogButton { label: "Authenticate"; primary: true; onClicked: root.submit() }
+                    DialogButton { label: I18n.t("Cancel"); onClicked: root.cancel() }
+                    DialogButton { label: I18n.t("Authenticate"); primary: true; onClicked: root.submit() }
                 }
             }
         }

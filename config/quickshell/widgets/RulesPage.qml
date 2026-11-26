@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Hyprland
 import qs.services
@@ -77,23 +78,23 @@ ColumnLayout {
                font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
     }
 
-    Text { text: "Window rules"; color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 8; font.weight: Font.Bold }
+    Text { text: I18n.t("Window rules"); color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize + 8; font.weight: Font.Bold }
     Text {
         Layout.fillWidth: true; wrapMode: Text.WordWrap
-        text: "Make specific apps float, stay pinned, open on a workspace and more. Press Enter in a field to apply it."
+        text: I18n.t("Make specific apps float, stay pinned, open on a workspace and more. Press Enter in a field to apply it.")
         color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1
     }
 
     // ---------------------------------------------------------------- window rules
-    Head { title: "Per-app rules"; note: "Match by app class (a regular expression, e.g. ^firefox$) and optionally by title." }
+    Head { title: I18n.t("Per-app rules"); note: "Match by app class (a regular expression, e.g. ^firefox$) and optionally by title." }
     Flow {
         Layout.fillWidth: true; spacing: 6
-        Text { text: "Add a rule for an open app:"; color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2; height: 28; verticalAlignment: Text.AlignVCenter }
+        Text { text: I18n.t("Add a rule for an open app:"); color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2; height: 28; verticalAlignment: Text.AlignVCenter }
         Repeater { model: page.openClasses; Btn { required property string modelData; label: modelData
                    onClicked: page.add("windowRules", { enabled: true, class: "^" + modelData + "$", float: true }) } }
-        Btn { label: "+ Blank rule"; onClicked: page.add("windowRules", { enabled: true, class: "", float: true }) }
+        Btn { label: I18n.t("+ Blank rule"); onClicked: page.add("windowRules", { enabled: true, class: "", float: true }) }
     }
-    Text { visible: page.parse("windowRules").length === 0; text: "No rules yet."; color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
+    Text { visible: page.parse("windowRules").length === 0; text: I18n.t("No rules yet."); color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
     Repeater {
         model: page.parse("windowRules")
         Card {
@@ -102,31 +103,31 @@ ColumnLayout {
             required property int index
             RowLayout {
                 Layout.fillWidth: true; spacing: 10
-                Flag { label: "On"; on: rc.modelData.enabled !== false; onToggled: v => page.patch("windowRules", rc.index, { enabled: v }) }
-                Field { caption: "App class"; text: rc.modelData.class ?? ""; placeholder: "^firefox$"; onSubmitted: v => { if (v !== (rc.modelData.class ?? "")) page.patch("windowRules", rc.index, { class: v }); } }
-                Field { caption: "Title (optional)"; text: rc.modelData.title ?? ""; placeholder: "Picture-in-Picture"; onSubmitted: v => { if (v !== (rc.modelData.title ?? "")) page.patch("windowRules", rc.index, { title: v }); } }
+                Flag { label: I18n.t("On"); on: rc.modelData.enabled !== false; onToggled: v => page.patch("windowRules", rc.index, { enabled: v }) }
+                Field { caption: I18n.t("App class"); text: rc.modelData.class ?? ""; placeholder: "^firefox$"; onSubmitted: v => { if (v !== (rc.modelData.class ?? "")) page.patch("windowRules", rc.index, { class: v }); } }
+                Field { caption: I18n.t("Title (optional)"); text: rc.modelData.title ?? ""; placeholder: I18n.t("Picture-in-Picture"); onSubmitted: v => { if (v !== (rc.modelData.title ?? "")) page.patch("windowRules", rc.index, { title: v }); } }
                 Item { Layout.fillWidth: true }
-                Btn { label: "Delete"; danger: true; onClicked: page.remove("windowRules", rc.index) }
+                Btn { label: I18n.t("Delete"); danger: true; onClicked: page.remove("windowRules", rc.index) }
             }
             Flow {
                 Layout.fillWidth: true; spacing: 14
-                Flag { label: "Float"; on: !!rc.modelData.float; onToggled: v => page.patch("windowRules", rc.index, { float: v }) }
-                Flag { label: "Pin"; on: !!rc.modelData.pin; onToggled: v => page.patch("windowRules", rc.index, { pin: v }) }
-                Flag { label: "No blur"; on: !!rc.modelData.noBlur; onToggled: v => page.patch("windowRules", rc.index, { noBlur: v }) }
-                Flag { label: "Don't focus on open"; on: !!rc.modelData.noInitialFocus; onToggled: v => page.patch("windowRules", rc.index, { noInitialFocus: v }) }
+                Flag { label: I18n.t("Float"); on: !!rc.modelData.float; onToggled: v => page.patch("windowRules", rc.index, { float: v }) }
+                Flag { label: I18n.t("Pin"); on: !!rc.modelData.pin; onToggled: v => page.patch("windowRules", rc.index, { pin: v }) }
+                Flag { label: I18n.t("No blur"); on: !!rc.modelData.noBlur; onToggled: v => page.patch("windowRules", rc.index, { noBlur: v }) }
+                Flag { label: I18n.t("Don't focus on open"); on: !!rc.modelData.noInitialFocus; onToggled: v => page.patch("windowRules", rc.index, { noInitialFocus: v }) }
             }
             Flow {
                 Layout.fillWidth: true; spacing: 12
-                Field { caption: "Open on workspace"; text: rc.modelData.workspace ?? ""; placeholder: "3"; onSubmitted: v => { if (v !== (rc.modelData.workspace ?? "")) page.patch("windowRules", rc.index, { workspace: v }); } }
-                Field { caption: "Opacity (active inactive)"; text: rc.modelData.opacity ?? ""; placeholder: "0.9 0.8"; onSubmitted: v => { if (v !== (rc.modelData.opacity ?? "")) page.patch("windowRules", rc.index, { opacity: v }); } }
-                Field { caption: "Size (width height)"; text: rc.modelData.size ?? ""; placeholder: "900 600"; onSubmitted: v => { if (v !== (rc.modelData.size ?? "")) page.patch("windowRules", rc.index, { size: v }); } }
+                Field { caption: I18n.t("Open on workspace"); text: rc.modelData.workspace ?? ""; placeholder: "3"; onSubmitted: v => { if (v !== (rc.modelData.workspace ?? "")) page.patch("windowRules", rc.index, { workspace: v }); } }
+                Field { caption: I18n.t("Opacity (active inactive)"); text: rc.modelData.opacity ?? ""; placeholder: "0.9 0.8"; onSubmitted: v => { if (v !== (rc.modelData.opacity ?? "")) page.patch("windowRules", rc.index, { opacity: v }); } }
+                Field { caption: I18n.t("Size (width height)"); text: rc.modelData.size ?? ""; placeholder: "900 600"; onSubmitted: v => { if (v !== (rc.modelData.size ?? "")) page.patch("windowRules", rc.index, { size: v }); } }
             }
         }
     }
 
     // ---------------------------------------------------------------- workspace rules
-    Head { title: "Workspace rules"; note: "Keep a workspace on a particular monitor, or make it the default or persistent (shown even when empty)." }
-    Btn { label: "+ Add workspace rule"; onClicked: page.add("workspaceRules", { workspace: "1", monitor: "" }) }
+    Head { title: I18n.t("Workspace rules"); note: "Keep a workspace on a particular monitor, or make it the default or persistent (shown even when empty)." }
+    Btn { label: I18n.t("+ Add workspace rule"); onClicked: page.add("workspaceRules", { workspace: "1", monitor: "" }) }
     Repeater {
         model: page.parse("workspaceRules")
         Card {
@@ -135,19 +136,19 @@ ColumnLayout {
             required property int index
             RowLayout {
                 Layout.fillWidth: true; spacing: 12
-                Field { caption: "Workspace"; text: wc.modelData.workspace ?? ""; placeholder: "1"; onSubmitted: v => { if (v !== (wc.modelData.workspace ?? "")) page.patch("workspaceRules", wc.index, { workspace: v }); } }
+                Field { caption: I18n.t("Workspace"); text: wc.modelData.workspace ?? ""; placeholder: "1"; onSubmitted: v => { if (v !== (wc.modelData.workspace ?? "")) page.patch("workspaceRules", wc.index, { workspace: v }); } }
                 Field { caption: "Monitor"; text: wc.modelData.monitor ?? ""; placeholder: Quickshell.screens[0]?.name ?? "eDP-1"; onSubmitted: v => { if (v !== (wc.modelData.monitor ?? "")) page.patch("workspaceRules", wc.index, { monitor: v }); } }
-                Flag { label: "Default"; on: !!wc.modelData.default; onToggled: v => page.patch("workspaceRules", wc.index, { default: v }) }
-                Flag { label: "Persistent"; on: !!wc.modelData.persistent; onToggled: v => page.patch("workspaceRules", wc.index, { persistent: v }) }
+                Flag { label: I18n.t("Default"); on: !!wc.modelData.default; onToggled: v => page.patch("workspaceRules", wc.index, { default: v }) }
+                Flag { label: I18n.t("Persistent"); on: !!wc.modelData.persistent; onToggled: v => page.patch("workspaceRules", wc.index, { persistent: v }) }
                 Item { Layout.fillWidth: true }
-                Btn { label: "Delete"; danger: true; onClicked: page.remove("workspaceRules", wc.index) }
+                Btn { label: I18n.t("Delete"); danger: true; onClicked: page.remove("workspaceRules", wc.index) }
             }
         }
     }
 
     // ---------------------------------------------------------------- autostart
-    Head { title: "Autostart"; note: "Commands that run once when Hyprland starts (not when you change a setting). Applies from your next login." }
-    Btn { label: "+ Add command"; onClicked: page.add("autostart", "") }
+    Head { title: I18n.t("Autostart"); note: "Commands that run once when Hyprland starts (not when you change a setting). Applies from your next login." }
+    Btn { label: I18n.t("+ Add command"); onClicked: page.add("autostart", "") }
     Repeater {
         model: page.parse("autostart")
         Card {
@@ -156,9 +157,9 @@ ColumnLayout {
             required property int index
             RowLayout {
                 Layout.fillWidth: true; spacing: 12
-                Field { Layout.fillWidth: true; caption: "Command"; text: String(ac.modelData); placeholder: "firefox"
+                Field { Layout.fillWidth: true; caption: I18n.t("Command"); text: String(ac.modelData); placeholder: "firefox"
                         onSubmitted: v => { const a = page.parse("autostart"); if (v !== a[ac.index]) { a[ac.index] = v; page.save("autostart", a); } } }
-                Btn { label: "Delete"; danger: true; onClicked: page.remove("autostart", ac.index) }
+                Btn { label: I18n.t("Delete"); danger: true; onClicked: page.remove("autostart", ac.index) }
             }
         }
     }

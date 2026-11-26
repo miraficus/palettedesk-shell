@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -22,7 +23,7 @@ Scope {
 
     function monthCells() {
         const first = new Date(shownYear, shownMonth, 1);
-        const lead = (first.getDay() - Qt.locale().firstDayOfWeek + 7) % 7;
+        const lead = (first.getDay() - I18n.locale.firstDayOfWeek + 7) % 7;
         const days = new Date(shownYear, shownMonth + 1, 0).getDate();
         const cells = [];
         for (let i = 0; i < lead; i++) cells.push(0);
@@ -30,7 +31,7 @@ Scope {
         while (cells.length < 42) cells.push(0);
         return cells;
     }
-    function weekdayName(i) { return ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][(Qt.locale().firstDayOfWeek + i) % 7]; }
+    function weekdayName(i) { return I18n.locale.dayName((I18n.locale.firstDayOfWeek + i) % 7, Locale.ShortFormat); }
     function step(n) { const d = new Date(shownYear, shownMonth + n, 1); shownYear = d.getFullYear(); shownMonth = d.getMonth(); }
 
     component Card: Rectangle {
@@ -78,7 +79,7 @@ Scope {
                         Layout.fillWidth: true
                         RoundBtn { label: "‹"; onClicked: root.step(-1) }
                         Item { Layout.fillWidth: true }
-                        Text { text: Qt.locale().monthName(root.shownMonth) + " " + root.shownYear; color: Theme.text; font.family: Theme.font
+                        Text { text: I18n.locale.standaloneMonthName(root.shownMonth) + " " + root.shownYear; color: Theme.text; font.family: Theme.font
                                font.pixelSize: Theme.fontSize + 2; font.weight: Font.Bold }
                         Item { Layout.fillWidth: true }
                         RoundBtn { label: "›"; onClicked: root.step(1) }
@@ -100,7 +101,7 @@ Scope {
                             }
                         }
                     }
-                    RoundBtn { label: "Today"; Layout.alignment: Qt.AlignHCenter; onClicked: { root.shownYear = new Date().getFullYear(); root.shownMonth = new Date().getMonth(); } }
+                    RoundBtn { label: I18n.t("Today"); Layout.alignment: Qt.AlignHCenter; onClicked: { root.shownYear = new Date().getFullYear(); root.shownMonth = new Date().getMonth(); } }
                 }
 
                 ColumnLayout {
@@ -108,10 +109,10 @@ Scope {
 
                     // ---------------- weather ----------------
                     Card {
-                        heading: "WEATHER" + (Settings.s.weatherPlace ? "  ·  " + Settings.s.weatherPlace.toUpperCase() : "")
+                        heading: I18n.t("WEATHER") + (Settings.s.weatherPlace ? "  ·  " + Settings.s.weatherPlace.toUpperCase() : "")
                         Lbl { visible: !Weather.enabled; Layout.fillWidth: true; wrapMode: Text.WordWrap; color: Theme.subtext
-                              text: "Off. Enable it in Settings › Behavior › Weather." }
-                        Lbl { visible: Weather.enabled && !Weather.data; text: Weather.error || "Loading…"; color: Theme.subtext }
+                              text: I18n.t("Off. Enable it in Settings › Behavior › Weather.") }
+                        Lbl { visible: Weather.enabled && !Weather.data; text: I18n.t(Weather.error) || I18n.t("Loading…"); color: Theme.subtext }
                         RowLayout {
                             visible: !!Weather.data; spacing: 14
                             Text { text: Weather.describe(Weather.data?.current?.weather_code)[1]; color: Theme.primary; font.family: Theme.font; font.pixelSize: 42 }
@@ -121,16 +122,16 @@ Scope {
                                 Lbl { text: Weather.describe(Weather.data?.current?.weather_code)[0]; color: Theme.subtext } }
                             Item { Layout.fillWidth: true }
                             ColumnLayout { spacing: 2
-                                Lbl { text: "Feels like " + Math.round(Weather.data?.current?.apparent_temperature ?? 0) + Weather.unitName; color: Theme.subtext }
-                                Lbl { text: "Humidity " + (Weather.data?.current?.relative_humidity_2m ?? 0) + "%"; color: Theme.subtext }
-                                Lbl { text: "Wind " + Math.round(Weather.data?.current?.wind_speed_10m ?? 0) + (Settings.s.weatherUnit === "imperial" ? " mph" : " km/h"); color: Theme.subtext } }
+                                Lbl { text: I18n.t("Feels like ") + Math.round(Weather.data?.current?.apparent_temperature ?? 0) + Weather.unitName; color: Theme.subtext }
+                                Lbl { text: I18n.t("Humidity ") + (Weather.data?.current?.relative_humidity_2m ?? 0) + "%"; color: Theme.subtext }
+                                Lbl { text: I18n.t("Wind ") + Math.round(Weather.data?.current?.wind_speed_10m ?? 0) + (Settings.s.weatherUnit === "imperial" ? " mph" : " km/h"); color: Theme.subtext } }
                         }
                         RowLayout {
                             visible: !!Weather.data?.daily; Layout.fillWidth: true; spacing: 6
                             Repeater { model: Weather.data?.daily?.time?.slice(1) ?? []
                                 ColumnLayout { required property string modelData; required property int index; Layout.fillWidth: true; spacing: 0
                                     Lbl { Layout.alignment: Qt.AlignHCenter; color: Theme.subtext; font.pixelSize: Theme.fontSize - 3
-                                          text: Qt.locale().dayName(new Date(modelData + "T12:00").getDay(), Locale.ShortFormat) }
+                                          text: I18n.locale.dayName(new Date(modelData + "T12:00").getDay(), Locale.ShortFormat) }
                                     Text { Layout.alignment: Qt.AlignHCenter; color: Theme.primary; font.family: Theme.font; font.pixelSize: 20
                                            text: Weather.describe(Weather.data.daily.weather_code[index + 1])[1] }
                                     Lbl { Layout.alignment: Qt.AlignHCenter; font.pixelSize: Theme.fontSize - 3
@@ -140,13 +141,13 @@ Scope {
 
                     // ---------------- timers ----------------
                     Card {
-                        heading: "TIMERS"
+                        heading: I18n.t("TIMERS")
                         Flow {
                             Layout.fillWidth: true; spacing: 6
-                            Repeater { model: [{ m: 5, l: "5 min" }, { m: 10, l: "10 min" }, { m: 25, l: "Pomodoro 25" }, { m: 45, l: "45 min" }, { m: 60, l: "1 hour" }]
+                            Repeater { model: [{ m: 5, l: "5 min" }, { m: 10, l: "10 min" }, { m: 25, l: "Pomodoro 25" }, { m: 45, l: "45 min" }, { m: 60, l: I18n.t("1 hour") }]
                                 RoundBtn { required property var modelData; label: modelData.l; onClicked: Timers.start(modelData.m, modelData.m === 25 ? "Pomodoro" : modelData.l) } }
                         }
-                        Lbl { visible: Timers.items.length === 0; text: "No timers running"; color: Theme.subtext }
+                        Lbl { visible: Timers.items.length === 0; text: I18n.t("No timers running"); color: Theme.subtext }
                         Repeater { model: Timers.items
                             ColumnLayout { required property var modelData; Layout.fillWidth: true; spacing: 3
                                 RowLayout { Layout.fillWidth: true

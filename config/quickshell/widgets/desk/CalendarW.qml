@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import qs.services
 import QtQuick
@@ -12,14 +13,14 @@ Item {
     readonly property date d: clk.date
     readonly property var cells: {
         const y = d.getFullYear(), m = d.getMonth();
-        const lead = (new Date(y, m, 1).getDay() - Qt.locale().firstDayOfWeek + 7) % 7;
+        const lead = (new Date(y, m, 1).getDay() - I18n.locale.firstDayOfWeek + 7) % 7;
         const days = new Date(y, m + 1, 0).getDate();
         const c = [];
         for (let i = 0; i < lead; i++) c.push(0);
         for (let n = 1; n <= days; n++) c.push(n);
         return c;
     }
-    Text { id: head; text: Qt.formatDateTime(w.d, "MMMM yyyy"); color: Theme.primary; font.family: Theme.font; font.pixelSize: Theme.fontSize + 2; font.weight: Font.Bold }
+    Text { id: head; text: I18n.locale.standaloneMonthName(w.d.getMonth()) + " " + w.d.getFullYear(); color: Theme.primary; font.family: Theme.font; font.pixelSize: Theme.fontSize + 2; font.weight: Font.Bold }
     Grid {
         y: head.implicitHeight + 8
         columns: 7
@@ -29,7 +30,7 @@ Item {
                 required property int index
                 width: 34; height: 28
                 horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                text: Qt.locale().dayName((Qt.locale().firstDayOfWeek + index) % 7, Locale.NarrowFormat)
+                text: I18n.locale.dayName((I18n.locale.firstDayOfWeek + index) % 7, Locale.NarrowFormat)
                 color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2
             }
         }

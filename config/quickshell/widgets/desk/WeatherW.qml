@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import qs.services
 import QtQuick
@@ -13,7 +14,7 @@ Item {
     Text {
         visible: !w.cur
         width: parent.width; wrapMode: Text.Wrap
-        text: Weather.enabled ? "Loading weather…" : "Turn on Weather in Settings › Behavior and enter a location."
+        text: Weather.enabled ? I18n.t("Loading weather…") : I18n.t("Turn on Weather in Settings › Behavior and enter a location.")
         color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1
     }
     Row {

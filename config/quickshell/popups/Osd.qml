@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
@@ -202,7 +203,7 @@ Scope {
                 RowLayout {
                     Layout.fillWidth: true
                     Text {
-                        text: root.kind === "brightness" ? "BRIGHTNESS" : (root.dim ? "MUTED" : "VOLUME")
+                        text: root.kind === "brightness" ? I18n.t("BRIGHTNESS") : (root.dim ? "MUTED" : I18n.t("VOLUME"))
                         color: Theme.subtext
                         font.family: Theme.font
                         font.pixelSize: 10

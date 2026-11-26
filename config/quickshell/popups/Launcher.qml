@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -56,14 +57,14 @@ Scope {
         .sort((a, b) => a.name.localeCompare(b.name))
 
     readonly property var categories: [
-        { id: "all",      label: "All",      icon: "󰀻", cats: [] },
-        { id: "dev",      label: "Develop",  icon: "󰅩", cats: ["Development", "IDE", "TextEditor"] },
+        { id: "all",      label: I18n.t("All"),      icon: "󰀻", cats: [] },
+        { id: "dev",      label: I18n.t("Develop"),  icon: "󰅩", cats: ["Development", "IDE", "TextEditor"] },
         { id: "net",      label: "Internet", icon: "󰖟", cats: ["Network", "WebBrowser", "Email", "Chat", "InstantMessaging"] },
-        { id: "media",    label: "Media",    icon: "󰎆", cats: ["AudioVideo", "Audio", "Video", "Music", "Player"] },
-        { id: "gfx",      label: "Graphics", icon: "󰏘", cats: ["Graphics", "Photography", "2DGraphics", "3DGraphics"] },
-        { id: "office",   label: "Office",   icon: "󰈙", cats: ["Office", "Viewer", "Documentation", "Education"] },
-        { id: "game",     label: "Games",    icon: "󰊴", cats: ["Game"] },
-        { id: "system",   label: "System",   icon: "󰒓", cats: ["System", "Settings", "Utility", "Monitor", "TerminalEmulator", "FileManager"] },
+        { id: "media",    label: I18n.t("Media"),    icon: "󰎆", cats: ["AudioVideo", "Audio", "Video", "Music", "Player"] },
+        { id: "gfx",      label: I18n.t("Graphics"), icon: "󰏘", cats: ["Graphics", "Photography", "2DGraphics", "3DGraphics"] },
+        { id: "office",   label: I18n.t("Office"),   icon: "󰈙", cats: ["Office", "Viewer", "Documentation", "Education"] },
+        { id: "game",     label: I18n.t("Games"),    icon: "󰊴", cats: ["Game"] },
+        { id: "system",   label: I18n.t("System"),   icon: "󰒓", cats: ["System", "Settings", "Utility", "Monitor", "TerminalEmulator", "FileManager"] },
     ]
     function inCategory(a, c) {
         if (c.id === "all") return true;
@@ -120,17 +121,17 @@ Scope {
         const out = [];
         if (mode === "calc") {
             const v = calc(q);
-            out.push({ type: "calc", title: v === null ? "…" : v, sub: v === null ? "Keep typing an expression" : q.replace(/^=/, "").trim() + "  ·  Enter to copy", glyph: "󰃬", value: v });
+            out.push({ type: "calc", title: v === null ? "…" : v, sub: v === null ? I18n.t("Keep typing an expression") : q.replace(/^=/, "").trim() + I18n.t("  ·  Enter to copy"), glyph: "󰃬", value: v });
             return out;
         }
         if (mode === "cmd") {
             const cmd = q.slice(1).trim();
-            out.push({ type: "cmd", title: cmd || "Type a command", sub: "Run in a terminal", glyph: "", value: cmd });
+            out.push({ type: "cmd", title: cmd || I18n.t("Type a command"), sub: I18n.t("Run in a terminal"), glyph: "", value: cmd });
             return out;
         }
         if (mode === "web") {
             const w = q.slice(1).trim();
-            out.push({ type: "web", title: w || "Type to search the web", sub: "Search the web", glyph: "󰖟", value: w });
+            out.push({ type: "web", title: w || I18n.t("Type to search the web"), sub: I18n.t("Search the web"), glyph: "󰖟", value: w });
             return out;
         }
         if (mode === "browse") {
@@ -143,7 +144,7 @@ Scope {
                            .sort((x, y) => y.s - x.s || x.a.name.localeCompare(y.a.name));
         for (const x of scored.slice(0, Math.max(5, cfg.launcherMaxResults)))
             out.push({ type: "app", app: x.a, title: x.a.name, sub: x.a.comment || x.a.genericName || "", glyph: "" });
-        if (cfg.launcherWeb) out.push({ type: "web", title: q, sub: "Search the web", glyph: "󰖟", value: q });
+        if (cfg.launcherWeb) out.push({ type: "web", title: q, sub: I18n.t("Search the web"), glyph: "󰖟", value: q });
         return out;
     }
 
@@ -486,10 +487,10 @@ Scope {
                             property int n: 0
                             readonly property var hints: ["Search apps…"].concat(root.cfg.launcherCalc ? ["Try  =12*7  for a quick sum"] : [],
                                 root.cfg.launcherRun ? ["Try  >htop  to run a command"] : [], root.cfg.launcherWeb ? ["Try  ?weather  to search the web"] : [],
-                                root.cfg.launcherShowCategories ? ["Tab switches categories"] : [], ["Right-click an app to hide it"])
+                                root.cfg.launcherShowCategories ? ["Tab switches categories"] : [], ["Right-click an app to hide it"]).map(h => I18n.t(h))
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !search.text
-                            text: root.cfg.launcherHints ? hints[n % hints.length] : "Search apps…"
+                            text: root.cfg.launcherHints ? hints[n % hints.length] : I18n.t("Search apps…")
                             color: Theme.outline
                             font: search.font
                             Timer {
@@ -553,7 +554,7 @@ Scope {
                         Text {
                             id: countText
                             anchors.centerIn: parent
-                            text: countChip.count + (countChip.count === 1 ? " app" : " apps")
+                            text: I18n.count(countChip.count, "%1 app", "%1 apps")
                             color: Theme.primary
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 2
@@ -634,7 +635,7 @@ Scope {
                         visible: root.cfg.launcherShowFrequent && root.frequent.length > 0 && root.category === "all"
                         spacing: 8
                         Text {
-                            text: "FREQUENT"
+                            text: I18n.t("FREQUENT")
                             color: Theme.primary
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 3

@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
@@ -95,7 +96,7 @@ Scope {
                             spacing: 2
                             Text {
                                 Layout.fillWidth: true
-                                text: Lyrics.title || root.player?.identity || "Nothing playing"
+                                text: Lyrics.title || root.player?.identity || I18n.t("Nothing playing")
                                 elide: Text.ElideRight
                                 color: Theme.text
                                 font.family: Theme.font
@@ -256,11 +257,11 @@ Scope {
                             }
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                text: Lyrics.status === "loading" ? "Finding lyrics…"
-                                    : Lyrics.status === "instrumental" ? "Instrumental"
-                                    : Lyrics.status === "error" ? "Couldn't reach LRCLIB"
-                                    : Lyrics.status === "notfound" ? "No lyrics found for this track"
-                                    : "Play something to see its lyrics"
+                                text: Lyrics.status === "loading" ? I18n.t("Finding lyrics…")
+                                    : Lyrics.status === "instrumental" ? I18n.t("Instrumental")
+                                    : Lyrics.status === "error" ? I18n.t("Couldn't reach LRCLIB")
+                                    : Lyrics.status === "notfound" ? I18n.t("No lyrics found for this track")
+                                    : I18n.t("Play something to see its lyrics")
                                 color: Theme.subtext
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontSize
@@ -275,7 +276,7 @@ Scope {
                                 Text {
                                     id: retryText
                                     anchors.centerIn: parent
-                                    text: "Try again"
+                                    text: I18n.t("Try again")
                                     color: Theme.text
                                     font.family: Theme.font
                                     font.pixelSize: Theme.fontSize - 1
@@ -297,7 +298,7 @@ Scope {
                         spacing: 6
                         Text {
                             Layout.fillWidth: true
-                            text: "Lyrics from LRCLIB"
+                            text: I18n.t("Lyrics from LRCLIB")
                             color: Theme.outline
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 3
@@ -328,7 +329,7 @@ Scope {
                         Nudge { visible: Lyrics.synced; label: "−"; onClicked: Settings.set("lyricsOffset", Math.max(-5000, Settings.s.lyricsOffset - 100)) }
                         Text {
                             visible: Lyrics.synced
-                            text: "Timing " + (Settings.s.lyricsOffset > 0 ? "+" : "") + (Settings.s.lyricsOffset / 1000).toFixed(1) + "s"
+                            text: I18n.t("Timing ") + (Settings.s.lyricsOffset > 0 ? "+" : "") + (Settings.s.lyricsOffset / 1000).toFixed(1) + "s"
                             color: Theme.subtext
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 3

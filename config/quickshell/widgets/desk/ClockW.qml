@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import qs.services
 import QtQuick
@@ -20,7 +21,7 @@ Item {
         id: dateText
         visible: w.opts.date !== false
         anchors.top: timeText.bottom
-        text: Qt.formatDateTime(clk.date, "dddd, d MMMM")
+        text: I18n.dateText(clk.date, "dddd, d MMMM")
         color: Theme.primary
         font.family: Theme.font; font.pixelSize: Math.max(12, w.sz * 0.28)
     }

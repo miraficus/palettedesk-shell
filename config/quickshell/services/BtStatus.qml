@@ -1,4 +1,5 @@
 pragma Singleton
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import Quickshell.Bluetooth
@@ -12,11 +13,11 @@ Singleton {
     readonly property var connectedDevices: adapter ? adapter.devices.values.filter(d => d.connected) : []
 
     readonly property string icon: !enabled ? "󰂲" : connectedDevices.length ? "󰂱" : "󰂯"
-    readonly property string label: !available ? "Service off"
-        : !enabled ? "Off"
+    readonly property string label: !available ? I18n.t("Service off")
+        : !enabled ? I18n.t("Off")
         : connectedDevices.length === 1 ? connectedDevices[0].name
-        : connectedDevices.length > 1 ? connectedDevices.length + " devices"
-        : "On"
+        : connectedDevices.length > 1 ? connectedDevices.length + I18n.t(" devices")
+        : I18n.t("On")
 
     function toggle() { if (adapter) adapter.enabled = !adapter.enabled; }
 

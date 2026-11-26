@@ -83,6 +83,10 @@ changes. Run the installer from the new clone and log back into Hyprland. Your e
 is kept. On a fresh install the bar starts at the bottom, the keyboard uses Czech, and the clock uses 24-hour time
 with a `dd/MM/yyyy` date. Kitty uses your account's configured login shell and prompt.
 
+In **Settings → Appearance → Language**, choose **Čeština**, **English**, or **System default**. System default
+uses Czech when the system locale is Czech and English otherwise. The setting applies to the PaletteDesk
+interface. Czech translations are in [Czech.js](config/quickshell/i18n/Czech.js).
+
 On Fedora, startup imports the Hyprland session environment into D-Bus and systemd before starting the two desktop
 portal backends and launching Quickshell. If either portal still reports a failure after login, inspect its journal:
 

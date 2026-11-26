@@ -1,4 +1,5 @@
 pragma Singleton
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -40,7 +41,7 @@ Singleton {
             const done = root.items.filter(t => t.end <= root.now);
             if (!done.length) return;
             for (const t of done)
-                Quickshell.execDetached(["notify-send", "-a", "Timer", "-u", "critical", "Timer finished", t.label]);
+                Quickshell.execDetached(["notify-send", "-a", I18n.t("Timer"), "-u", "critical", I18n.t("Timer finished"), t.label]);
             root.items = root.items.filter(t => t.end > root.now);
             root.save();
         }

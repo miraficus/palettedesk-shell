@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Io
 import qs.services
@@ -8,7 +9,7 @@ import QtQuick.Layouts
 // Modules are stored in Settings "customModules"; place them with the layout editor like any other module.
 SettingSection {
     id: sec
-    title: "Custom modules"
+    title: I18n.t("Custom modules")
 
     property var draft: null            // module being edited (a copy), null = just the list
     property bool isNew: false
@@ -16,17 +17,17 @@ SettingSection {
     readonly property var list: Settings.s.customModules ?? []
 
     readonly property var templates: [
-        { name: "Battery %", icon: "󰁹", command: "cat /sys/class/power_supply/BAT*/capacity | head -1 | sed 's/$/%/'", mode: "interval", interval: 30 },
-        { name: "Updates", icon: "󰚰", command: "checkupdates 2>/dev/null | wc -l", mode: "interval", interval: 1800, onClick: "kitty -e sudo pacman -Syu" },
-        { name: "Local IP", icon: "󰩟", command: "ip -4 route get 1.1.1.1 2>/dev/null | grep -oP 'src \\K\\S+'", mode: "interval", interval: 60 },
-        { name: "GPU temp", icon: "󰢮", command: "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null | sed 's/$/°C/'", mode: "interval", interval: 5 },
-        { name: "Now playing", icon: "󰎆", command: "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null", mode: "interval", interval: 3, onClick: "playerctl play-pause", onScrollUp: "playerctl next", onScrollDown: "playerctl previous" },
-        { name: "Tokyo time", icon: "󰥔", command: "TZ=Asia/Tokyo date +%H:%M", mode: "interval", interval: 20 },
-        { name: "Seconds (test)", icon: "󱎫", command: "date +%S", mode: "interval", interval: 1 },
+        { name: I18n.t("Battery %"), icon: "󰁹", command: "cat /sys/class/power_supply/BAT*/capacity | head -1 | sed 's/$/%/'", mode: "interval", interval: 30 },
+        { name: I18n.t("Updates"), icon: "󰚰", command: "checkupdates 2>/dev/null | wc -l", mode: "interval", interval: 1800, onClick: "kitty -e sudo pacman -Syu" },
+        { name: I18n.t("Local IP"), icon: "󰩟", command: "ip -4 route get 1.1.1.1 2>/dev/null | grep -oP 'src \\K\\S+'", mode: "interval", interval: 60 },
+        { name: I18n.t("GPU temp"), icon: "󰢮", command: "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null | sed 's/$/°C/'", mode: "interval", interval: 5 },
+        { name: I18n.t("Now playing"), icon: "󰎆", command: "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null", mode: "interval", interval: 3, onClick: "playerctl play-pause", onScrollUp: "playerctl next", onScrollDown: "playerctl previous" },
+        { name: I18n.t("Tokyo time"), icon: "󰥔", command: "TZ=Asia/Tokyo date +%H:%M", mode: "interval", interval: 20 },
+        { name: I18n.t("Seconds (test)"), icon: "󱎫", command: "date +%S", mode: "interval", interval: 1 },
     ]
 
     function blank() {
-        return { id: "custom:" + Date.now().toString(36), name: "My module", icon: "󰣇", command: "", mode: "interval", interval: 5,
+        return { id: "custom:" + Date.now().toString(36), name: I18n.t("My module"), icon: "󰣇", command: "", mode: "interval", interval: 5,
                  json: false, onClick: "", onRightClick: "", onMiddleClick: "", onScrollUp: "", onScrollDown: "",
                  tint: "primary", maxWidth: 220, hideWhenEmpty: false };
     }
@@ -71,7 +72,7 @@ SettingSection {
 
     Text {
         Layout.fillWidth: true
-        text: "Show anything in the bar: run a shell command every few seconds (or keep it running) and display its output. Place the module with the layout editor above."
+        text: I18n.t("Show anything in the bar: run a shell command every few seconds (or keep it running) and display its output. Place the module with the layout editor above.")
         wrapMode: Text.Wrap
         color: Theme.subtext
         font.family: Theme.font
@@ -97,13 +98,13 @@ SettingSection {
                     elide: Text.ElideRight; Layout.fillWidth: true
                 }
             }
-            TextBtn { label: "Edit"; onClicked: sec.startEdit(mrow.modelData) }
-            TextBtn { label: "Delete"; danger: true; onClicked: sec.remove(mrow.modelData.id) }
+            TextBtn { label: I18n.t("Edit"); onClicked: sec.startEdit(mrow.modelData) }
+            TextBtn { label: I18n.t("Delete"); danger: true; onClicked: sec.remove(mrow.modelData.id) }
         }
     }
     Text {
         visible: sec.list.length === 0 && sec.draft === null
-        text: "No custom modules yet."
+        text: I18n.t("No custom modules yet.")
         color: Theme.outline
         font.family: Theme.font
         font.pixelSize: Theme.fontSize - 2
@@ -114,11 +115,11 @@ SettingSection {
         visible: sec.draft === null
         Layout.fillWidth: true
         spacing: 8
-        TextBtn { label: "󰐕  New module"; primary: true; onClicked: sec.startNew(null) }
+        TextBtn { label: I18n.t("󰐕  New module"); primary: true; onClicked: sec.startNew(null) }
     }
     Text {
         visible: sec.draft === null
-        text: "Or start from a template:"
+        text: I18n.t("Or start from a template:")
         color: Theme.subtext
         font.family: Theme.font
         font.pixelSize: Theme.fontSize - 2
@@ -140,27 +141,27 @@ SettingSection {
         spacing: 10
 
         Text {
-            text: sec.isNew ? "New module" : "Edit module"
+            text: sec.isNew ? I18n.t("New module") : I18n.t("Edit module")
             color: Theme.primary
             font.family: Theme.font
             font.pixelSize: Theme.fontSize
             font.bold: true
         }
         SettingRow {
-            label: "Name"; description: "Shown in the layout editor"
+            label: I18n.t("Name"); description: I18n.t("Shown in the layout editor")
             SettingText { text: sec.draft?.name ?? ""; onSubmitted: t => sec.patch("name", t) }
         }
         SettingRow {
-            label: "Icon"; description: "A Nerd Font glyph or emoji (optional)"
+            label: I18n.t("Icon"); description: I18n.t("A Nerd Font glyph or emoji (optional)")
             SettingText { implicitWidth: 120; text: sec.draft?.icon ?? ""; onSubmitted: t => sec.patch("icon", t) }
         }
-        SettingRow { label: "Command"; description: "Run with sh -c. The last line it prints is shown." }
+        SettingRow { label: I18n.t("Command"); description: I18n.t("Run with sh -c. The last line it prints is shown.") }
         SettingText { Layout.fillWidth: true; placeholder: "e.g. date +%H:%M"; text: sec.draft?.command ?? ""; onSubmitted: t => sec.patch("command", t) }
-        SettingRow { label: "Runs" }
+        SettingRow { label: I18n.t("Runs") }
         Segmented {
             current: sec.draft?.mode ?? "interval"
             onPicked: v => sec.patch("mode", v)
-            options: [{ label: "Every few seconds", value: "interval" }, { label: "Live stream (every line updates)", value: "stream" }]
+            options: [{ label: I18n.t("Every few seconds"), value: "interval" }, { label: I18n.t("Live stream (every line updates)"), value: "stream" }]
         }
         SettingRow {
             visible: (sec.draft?.mode ?? "interval") === "interval"
@@ -168,26 +169,26 @@ SettingSection {
             ValueSlider { from: 1; to: 300; stepSize: 1; suffix: " s"; value: sec.draft?.interval ?? 5; onMoved: v => sec.patch("interval", v) }
         }
         SettingRow {
-            label: "Output is JSON"; description: "Lines like {\"text\":\"5\",\"icon\":\"󰁹\",\"tint\":\"error\"}"
+            label: I18n.t("Output is JSON"); description: I18n.t("Lines like {\"text\":\"5\",\"icon\":\"󰁹\",\"tint\":\"error\"}")
             Toggle { checked: sec.draft?.json ?? false; onToggled: v => sec.patch("json", v) }
         }
-        SettingRow { label: "Color"; description: "Of the icon" }
+        SettingRow { label: I18n.t("Color"); description: I18n.t("Of the icon") }
         Segmented {
             current: sec.draft?.tint ?? "primary"
             onPicked: v => sec.patch("tint", v)
-            options: [{ label: "Primary", value: "primary" }, { label: "Secondary", value: "secondary" }, { label: "Tertiary", value: "tertiary" },
-                      { label: "Red", value: "error" }, { label: "Text", value: "none" }]
+            options: [{ label: I18n.t("Primary"), value: "primary" }, { label: I18n.t("Secondary"), value: "secondary" }, { label: I18n.t("Tertiary"), value: "tertiary" },
+                      { label: I18n.t("Red"), value: "error" }, { label: "Text", value: "none" }]
         }
         SettingRow {
-            label: "Max width"; description: "Longer text is cut off with …"
+            label: I18n.t("Max width"); description: I18n.t("Longer text is cut off with …")
             ValueSlider { from: 40; to: 600; stepSize: 10; suffix: " px"; value: sec.draft?.maxWidth ?? 220; onMoved: v => sec.patch("maxWidth", v) }
         }
         SettingRow {
-            label: "Hide when empty"
+            label: I18n.t("Hide when empty")
             Toggle { checked: sec.draft?.hideWhenEmpty ?? false; onToggled: v => sec.patch("hideWhenEmpty", v) }
         }
 
-        Text { text: "Actions (shell commands, all optional)"; color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
+        Text { text: I18n.t("Actions (shell commands, all optional)"); color: Theme.subtext; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
         Repeater {
             model: [{ k: "onClick", l: "Left click" }, { k: "onRightClick", l: "Right click" }, { k: "onMiddleClick", l: "Middle click" },
                     { k: "onScrollUp", l: "Scroll up" }, { k: "onScrollDown", l: "Scroll down" }]
@@ -199,7 +200,7 @@ SettingSection {
                 Text { Layout.preferredWidth: 90; text: arow.modelData.l; color: Theme.text; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
                 SettingText {
                     Layout.fillWidth: true
-                    placeholder: "command"
+                    placeholder: I18n.t("command")
                     text: sec.draft ? (sec.draft[arow.modelData.k] ?? "") : ""
                     onSubmitted: t => sec.patch(arow.modelData.k, t)
                 }
@@ -225,9 +226,9 @@ SettingSection {
         }
         RowLayout {
             spacing: 8
-            TextBtn { label: "󰐊  Test command"; onClicked: { sec.testOut = "running…"; test.running = false; test.running = true; testKill.restart(); } }
+            TextBtn { label: I18n.t("󰐊  Test command"); onClicked: { sec.testOut = "running…"; test.running = false; test.running = true; testKill.restart(); } }
             TextBtn { label: isNewLabel; primary: true; readonly property string isNewLabel: sec.isNew ? "Add module" : "Save"; onClicked: sec.save() }
-            TextBtn { label: "Cancel"; onClicked: sec.draft = null }
+            TextBtn { label: I18n.t("Cancel"); onClicked: sec.draft = null }
         }
     }
 

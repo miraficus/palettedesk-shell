@@ -1,3 +1,4 @@
+import qs.i18n
 import Quickshell
 import Quickshell.Widgets
 import qs.services
@@ -176,7 +177,7 @@ Rectangle {
                 anchors { top: parent.top; left: parent.left; leftMargin: 6; topMargin: mock.atBottom ? 6 : 18 }
                 width: newLbl.implicitWidth + 10; height: 15; radius: 8
                 color: Theme.alpha(Theme.tertiary, 0.92)
-                Text { id: newLbl; anchors.centerIn: parent; text: "NEW"; color: Theme.surface; font.family: Theme.font; font.pixelSize: 9; font.weight: Font.Bold }
+                Text { id: newLbl; anchors.centerIn: parent; text: I18n.t("NEW"); color: Theme.surface; font.family: Theme.font; font.pixelSize: 9; font.weight: Font.Bold }
             }
             Rectangle {
                 visible: tc.active
@@ -188,7 +189,7 @@ Rectangle {
                 Text {
                     id: activeLbl
                     anchors.centerIn: parent
-                    text: "󰄬 Active"
+                    text: I18n.t("󰄬 Active")
                     color: Theme.textOnPrimary
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 4
@@ -250,7 +251,7 @@ Rectangle {
             Layout.rightMargin: 4
             Layout.bottomMargin: 2
             text: tc.p.builtin ? tc.p.description
-                : tc.p.auto ? "Saved automatically before you switched themes"
+                : tc.p.auto ? I18n.t("Saved automatically before you switched themes")
                 : tc.p.wallpaper.split("/").pop()
             wrapMode: Text.Wrap
             maximumLineCount: 3
