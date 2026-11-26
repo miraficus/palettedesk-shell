@@ -369,6 +369,11 @@ def cmd_uninstall(a):
         if not dry:
             fn()
 
+    qt_theme = os.path.join(CFG, "quickshell", "scripts", "qt-dark-mode.py")
+    if os.path.isfile(qt_theme) and os.path.isfile(os.path.join(STATE, "rice", "qt6ct-palette.json")):
+        act("restoring the previous qt6ct palette",
+            lambda: subprocess.run([sys.executable, "-I", qt_theme, "off"], check=False))
+
     def rm(p):
         if os.path.isdir(p) and not os.path.islink(p):
             shutil.rmtree(p)

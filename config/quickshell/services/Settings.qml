@@ -142,6 +142,7 @@ Singleton {
         "workspaceRules": "[]",
         "autostart": "[]",
         "appThemes": "[]",
+        "qtDarkMode": false,
         "screenShader": "",
         "themeShaders": true,
         "adjBrightness": 0,
@@ -567,6 +568,7 @@ Singleton {
         if (adjKeys.includes(key) || key === "screenShader") { recomposeThenApply(); return; }
         if (key in hyprMap || hyprExtraKeys.includes(key)) hyprTimer.restart();
         if (key === "terminalOpacity") kittyTimer.restart();
+        if (key === "qtDarkMode") qtPalette.apply();
         if (key === "infiniteDesktop" && !value)
             Quickshell.execDetached(["python3", "-I", Quickshell.shellDir + "/scripts/infinite-pan.py", "retile"]);
         if (key === "colorScheme") {
@@ -590,6 +592,18 @@ Singleton {
         l = l.filter(x => x !== n); if (on) l.push(n);
         adapter.appThemes = JSON.stringify(l); saveTimer.restart();
         Quickshell.execDetached([Quickshell.shellDir + "/scripts/app-themes.sh"]);
+    }
+    Process {
+        id: qtPalette
+        property var requestedMode
+        function apply() {
+            if (running || requestedMode === adapter.qtDarkMode) return;
+            requestedMode = adapter.qtDarkMode;
+            command = ["python3", "-I", Quickshell.shellDir + "/scripts/qt-dark-mode.py", requestedMode ? "on" : "off"];
+            running = true;
+        }
+        stderr: StdioCollector { onStreamFinished: if (text.trim()) console.warn(text.trim()) }
+        onExited: apply()
     }
     function applyLook(values, wallpaper) {
         let hypr = false, kitty = false;
@@ -1006,8 +1020,8 @@ Singleton {
         path: root.home + "/.config/rice/settings.json"
         watchChanges: true
         onFileChanged: reload()
-        onLoaded: root.recomposeThenApply()
-        onLoadFailed: { writeAdapter(); hyprTimer.restart(); }
+        onLoaded: { root.recomposeThenApply(); qtPalette.apply(); }
+        onLoadFailed: { writeAdapter(); hyprTimer.restart(); qtPalette.apply(); }
 
         JsonAdapter {
             id: adapter
@@ -1137,6 +1151,7 @@ Singleton {
             property string workspaceRules: "[]"
             property string autostart: "[]"
             property string appThemes: "[]"
+            property bool qtDarkMode: false
             property string screenShader: ""
             property bool themeShaders: true
             property real adjBrightness: 0

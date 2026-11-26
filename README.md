@@ -72,7 +72,8 @@ cd palettedesk-shell
 ```
 
 The installer asks before enabling the [Hyprland COPR](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland/)
-and the [Dux COPR](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/). It updates the installed Qt 6 packages,
+and the [Dux COPR](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/). It installs the DNF5 COPR plugin if needed,
+updates the installed Qt 6 packages,
 installs [the Fedora RPMs](packages/fedora.txt), checks that Quickshell starts, and installs JetBrainsMono Nerd Font for
 the current user. The COPRs supply Hyprland and its utilities, including `hyprland-guiutils`, plus the newer Quickshell
 and Matugen builds that Fedora's standard repositories lack. With dependencies and the font already installed,
@@ -86,6 +87,10 @@ with a `dd/MM/yyyy` date. Kitty uses your account's configured login shell and p
 In **Settings → Appearance → Language**, choose **Čeština**, **English**, or **System default**. System default
 uses Czech when the system locale is Czech and English otherwise. The setting applies to the PaletteDesk
 interface. Czech translations are in [Czech.js](config/quickshell/i18n/Czech.js).
+
+In **Settings → Themes → Theme other apps**, enable **Dark mode for Qt 6 apps** to select qt6ct's dark palette.
+Turning it off restores the previous palette. The control applies to apps using qt6ct in the Hyprland session.
+Apps with their own colour scheme, such as KDE Connect, may need their own dark scheme. Reopen apps if necessary.
 
 On Fedora, startup imports the Hyprland session environment into D-Bus and systemd before starting the two desktop
 portal backends and launching Quickshell. If either portal still reports a failure after login, inspect its journal:

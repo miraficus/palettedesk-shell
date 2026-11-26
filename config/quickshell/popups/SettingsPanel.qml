@@ -280,6 +280,11 @@ Scope {
                     Toggle { checked: Settings.appThemeOn("gtk") && root.cfg.appThemes !== ""; onToggled: v => Settings.setAppTheme("gtk", v) }
                 }
                 SettingRow {
+                    label: I18n.t("Dark mode for Qt 6 apps"); keywords: "qt qt6 qt6ct dark theme palette tmavy motiv"
+                    description: I18n.t("Use a dark palette in apps that follow qt6ct. Reopen the apps if needed.")
+                    Toggle { checked: root.cfg.qtDarkMode; onToggled: v => Settings.set("qtDarkMode", v) }
+                }
+                SettingRow {
                     label: "VS Code"; keywords: "app theme matugen vscode"
                     description: I18n.t("Writes a PaletteDesk colour theme into ~/.vscode/extensions; select it once in VS Code.")
                     Toggle { checked: Settings.appThemeOn("vscode") && root.cfg.appThemes !== ""; onToggled: v => Settings.setAppTheme("vscode", v) }

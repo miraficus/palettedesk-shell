@@ -57,6 +57,9 @@ if [ "$PKGS" = 1 ] && [ -f /etc/fedora-release ]; then
         fedora_upgrade+=("$package")
       fi
     done
+    if ! rpm -q dnf5-plugins >/dev/null 2>&1; then
+      run sudo dnf "${dnf_flags[@]}" install dnf5-plugins
+    fi
     run sudo dnf "${dnf_flags[@]}" copr enable lionheartp/Hyprland
     run sudo dnf "${dnf_flags[@]}" copr enable duxlabs/dux-repo
     run sudo dnf "${dnf_flags[@]}" upgrade --refresh --best "${fedora_upgrade[@]}"
@@ -148,8 +151,8 @@ case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) warn "add ~/.local/bin to your P
 # qt6ct.conf needs an absolute path to the generated palette
 if [ "$DRY" = 0 ]; then
   q="$(mktemp)"; sed "s#@HOME@#$HOME#g" "$C/qt6ct/qt6ct.conf.in" > "$q"
-  install_path "$q" "$CFG/qt6ct/qt6ct.conf"; rm -f "$q"
-else say "would install ~/.config/qt6ct/qt6ct.conf"; fi
+  install_path "$q" "$CFG/qt6ct/qt6ct.conf" keep; rm -f "$q"
+else say "would install ~/.config/qt6ct/qt6ct.conf if missing"; fi
 
 # ---------------------------------------------------------------- Firefox (opt-in)
 if [ "$FIREFOX" = 1 ]; then

@@ -9,6 +9,8 @@ matugen
 qt6-qtwayland
 qt6-qtmultimedia
 qt6ct
+adw-gtk3-theme
+gsettings-desktop-schemas
 kitty
 Thunar
 dbus-tools
