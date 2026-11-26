@@ -1798,7 +1798,7 @@ Scope {
                 SettingRow {
                     label: "Layout"
                     description: "XKB layout code, e.g. us, gb, de. Several: us,de"
-                    SettingText { text: root.cfg.kbLayout; placeholder: "us"; onSubmitted: t => Settings.set("kbLayout", t.trim() || "us") }
+                    SettingText { text: root.cfg.kbLayout; placeholder: "cz"; onSubmitted: t => Settings.set("kbLayout", t.trim() || "cz") }
                 }
                 SettingRow {
                     label: "Options"

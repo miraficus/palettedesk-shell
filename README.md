@@ -80,7 +80,8 @@ use `./install.sh --no-packages` to deploy just the configuration.
 
 For an existing PaletteDesk install, clone the Fedora branch into a separate directory if your current clone has local
 changes. Run the installer from the new clone and log back into Hyprland. Your existing `~/.config/rice/settings.json`
-is kept. On a fresh install the bar starts at the bottom. Kitty uses your account's configured login shell and prompt.
+is kept. On a fresh install the bar starts at the bottom, the keyboard uses Czech, and the clock uses 24-hour time
+with a `dd/MM/yyyy` date. Kitty uses your account's configured login shell and prompt.
 
 On Fedora, startup imports the Hyprland session environment into D-Bus and systemd before starting the two desktop
 portal backends and launching Quickshell. If either portal still reports a failure after login, inspect its journal:

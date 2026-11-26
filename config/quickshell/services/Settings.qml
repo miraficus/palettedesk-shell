@@ -48,7 +48,7 @@ Singleton {
             "showTray": true,
             "clock24h": true,
             "showDate": true,
-            "kbLayout": "us",
+            "kbLayout": "cz",
             "kbOptions": "",
             "followMouse": 1,
             "sensitivity": 0.0,
@@ -89,7 +89,7 @@ Singleton {
         "wsOpacity": 0.6,
         "wsActiveOpacity": 1.0,
         "clockSeconds": false,
-        "dateFormat": "short",
+        "dateFormat": "numeric",
         "clockIcon": true,
         "statusBell": true,
         "statusNetwork": true,
@@ -1042,7 +1042,7 @@ Singleton {
             property bool showTray: true
             property bool clock24h: true
             property bool showDate: true
-            property string kbLayout: "us"
+            property string kbLayout: "cz"
             property string kbOptions: ""
             property int followMouse: 1
             property real sensitivity: 0.0
@@ -1083,7 +1083,7 @@ Singleton {
             property real wsOpacity: 0.6
             property real wsActiveOpacity: 1.0
             property bool clockSeconds: false
-            property string dateFormat: "short"
+            property string dateFormat: "numeric"
             property bool clockIcon: true
             property bool statusBell: true
             property bool statusNetwork: true
