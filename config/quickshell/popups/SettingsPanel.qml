@@ -281,7 +281,7 @@ Scope {
                 }
                 SettingRow {
                     label: I18n.t("Dark mode for Qt 6 apps"); keywords: "qt qt6 qt6ct dark theme palette tmavy motiv"
-                    description: I18n.t("Use a dark palette in apps that follow qt6ct. Reopen the apps if needed.")
+                    description: I18n.t("Use a dark palette in Dolphin and apps that follow qt6ct. Reopen the apps to see the change.")
                     Toggle { checked: root.cfg.qtDarkMode; onToggled: v => Settings.set("qtDarkMode", v) }
                 }
                 SettingRow {

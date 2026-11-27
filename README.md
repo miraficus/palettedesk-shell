@@ -88,9 +88,10 @@ In **Settings → Appearance → Language**, choose **Čeština**, **English**, 
 uses Czech when the system locale is Czech and English otherwise. The setting applies to the PaletteDesk
 interface. Czech translations are in [Czech.js](config/quickshell/i18n/Czech.js).
 
-In **Settings → Themes → Theme other apps**, enable **Dark mode for Qt 6 apps** to select qt6ct's dark palette.
-Turning it off restores the previous palette. The control applies to apps using qt6ct in the Hyprland session.
-Apps with their own colour scheme, such as KDE Connect, may need their own dark scheme. Reopen apps if necessary.
+In **Settings → Themes → Theme other apps**, enable **Dark mode for Qt 6 apps** to select qt6ct's dark palette
+and use Breeze Dark in an installed native Dolphin. Turning it off restores the previous palette settings.
+Reopen apps to see the change. Other apps with their own colour scheme may need to be configured separately.
+On an existing Fedora installation, the Breeze Dark scheme is available in `plasma-breeze-common`.
 
 On Fedora, startup imports the Hyprland session environment into D-Bus and systemd before starting the two desktop
 portal backends and launching Quickshell. If either portal still reports a failure after login, inspect its journal:
@@ -100,6 +101,9 @@ journalctl --user -b -u xdg-desktop-portal-gtk.service -u xdg-desktop-portal-hyp
 ```
 
 ### ReGreet login screen
+
+PaletteDesk keeps your current display manager. The optional SDDM theme is available through
+`palettedesk sddm install`. If you already use greetd and ReGreet, you can keep your existing configuration.
 
 On Fedora 44 (x86_64), `./install.sh --regreet` also installs ReGreet from
 [mystical-devil/ReGreet](https://copr.fedorainfracloud.org/coprs/mystical-devil/ReGreet/) with greetd, its Fedora

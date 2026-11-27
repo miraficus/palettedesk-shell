@@ -9,6 +9,7 @@ matugen
 qt6-qtwayland
 qt6-qtmultimedia
 qt6ct
+plasma-breeze-common
 adw-gtk3-theme
 gsettings-desktop-schemas
 kitty
