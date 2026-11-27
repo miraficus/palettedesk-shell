@@ -11,7 +11,7 @@ from shutil import which
 import tempfile
 
 
-PALETTE_KEYS = ("color_scheme_path", "custom_palette")
+PALETTE_KEYS = ("color_scheme_path", "custom_palette", "icon_theme")
 ENTRY = re.compile(r"^\s*([^=]+?)\s*=(.*)$")
 
 
@@ -65,34 +65,43 @@ def plan_change(config, section, keys, saved, forced):
         content = ""
     lines, end, entries = palette_section(content, section, keys)
     current = {key: entries.get(key, (None, None))[1] for key in keys}
+    previous = current.copy()
+    # Compare each setting with the last value we applied. Older state files
+    # have no icon theme, and a user can change one setting independently.
+    if saved:
+        for key, value in saved["forced"].items():
+            if key in current and current[key] == value:
+                previous[key] = saved["previous"][key]
     if forced is not None:
-        previous = saved["previous"] if saved and current == saved["forced"] else current
-        next_state = {"previous": previous, "forced": forced}
-        values = forced
+        next_state = {"previous": {key: previous[key] for key in forced}, "forced": forced}
+        values = previous | forced
     else:
         next_state = None
-        # Keep palette changes made by the user while the switch was enabled.
-        values = saved["previous"] if saved and current == saved["forced"] else current
+        values = previous
     change = (config, lines, end, entries, values) if values != current else None
     return next_state, change
 
 
-def apply_kde_palette(config, breeze):
-    if breeze is None:
+def apply_kde_palette(config, breeze, icons):
+    if breeze is None and icons is None:
         config.unlink(missing_ok=True)
         return
 
     # KConfig reads this file through Hyprland's XDG_CONFIG_DIRS. Lock only the
     # colour groups so existing user colours cannot override the session palette.
-    lines = ["[UiSettings]\n", "ColorScheme=BreezeDark\n"]
-    copy_group = False
-    for line in breeze.read_text(encoding="utf-8").splitlines():
-        if line.startswith("["):
-            copy_group = line.startswith(("[Colors:", "[ColorEffects:"))
-            if copy_group:
-                lines.append(f"\n{line}[$i]\n")
-        elif copy_group and line and not line.startswith("#"):
-            lines.append(line + "\n")
+    lines = []
+    if icons:
+        lines.extend(["[Icons]\n", f"Theme[$i]={icons}\n"])
+    if breeze:
+        lines.extend(["\n[UiSettings]\n", "ColorScheme=BreezeDark\n"])
+        copy_group = False
+        for line in breeze.read_text(encoding="utf-8").splitlines():
+            if line.startswith("["):
+                copy_group = line.startswith(("[Colors:", "[ColorEffects:"))
+                if copy_group:
+                    lines.append(f"\n{line}[$i]\n")
+            elif copy_group and line and not line.startswith("#"):
+                lines.append(line + "\n")
     config.parent.mkdir(parents=True, exist_ok=True)
     atomic_write(config, "".join(lines))
 
@@ -113,6 +122,7 @@ def set_dark(enabled):
         qt_forced = None
         dolphin_forced = None
         breeze = None
+        icons = None
         if enabled:
             data_dirs = (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
             share = [Path(d) for d in data_dirs if d]
@@ -122,6 +132,12 @@ def set_dark(enabled):
                 raise FileNotFoundError("qt6ct's darker.conf palette was not found")
             qt_forced = {"color_scheme_path": str(dark), "custom_palette": "true"}
             user_data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local/share")
+            icon_dirs = [home / ".icons", *(directory / "icons" for directory in [user_data, *share])]
+            icons = next((theme for theme in ("Papirus-Dark", "breeze-dark", "Qogir-Dark") if any(
+                (directory / theme / "index.theme").is_file() for directory in icon_dirs
+            )), None)
+            if icons:
+                qt_forced["icon_theme"] = icons
             schemes = (
                 directory / "color-schemes/BreezeDark.colors"
                 for directory in [user_data, *share]
@@ -146,7 +162,7 @@ def set_dark(enabled):
             if change is not None:
                 change[0].parent.mkdir(parents=True, exist_ok=True)
                 write_palette(*change)
-        apply_kde_palette(kde_config, breeze)
+        apply_kde_palette(kde_config, breeze, icons)
         if not enabled:
             state.unlink(missing_ok=True)
 

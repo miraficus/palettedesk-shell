@@ -396,10 +396,10 @@ hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" 
 hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
 
--- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
+-- Use the physical top number row so Czech and other layouts work, too.
+-- Shift moves the active window to the same workspace.
 for i = 1, 10 do
-    local key = i % 10 -- 10 maps to key 0
+    local key = "code:" .. (i + 9) -- XKB keycodes for the 1 through 0 positions
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
@@ -474,6 +474,17 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
+
+-- Native Wayland Conky uses a layer surface. Keep the XWayland window small, too.
+hl.window_rule({
+    name = "conky-widget",
+    match = { class = "[Cc]onky", xwayland = true },
+    float = true,
+    pin = true,
+    move = "30 30",
+    no_focus = true,
+    border_size = 0,
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({

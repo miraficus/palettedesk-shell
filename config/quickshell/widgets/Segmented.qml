@@ -1,9 +1,12 @@
 import qs.services
 import QtQuick
+import QtQuick.Layouts
 
 // Pick one of several options. options: [{ label, value, disabled? }]
 Flow {
     id: seg
+    Layout.fillWidth: true
+    Layout.minimumWidth: 0
     property var options: []
     property var current
     signal picked(var value)

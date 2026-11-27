@@ -115,7 +115,9 @@ Scope {
         Behavior on color { ColorAnimation { duration: 150 } }
         Text {
             id: abText
-            anchors.centerIn: parent
+            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 14 }
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
             text: ab.text
             color: ab.primary ? Theme.textOnPrimary : Theme.text
             font.family: Theme.font
@@ -182,11 +184,12 @@ Scope {
                     description: Presets.rolling ? I18n.t("Rolling…")
                                : Presets.lastRoll !== "" ? I18n.t("Rolled: ") + Presets.lastRoll + I18n.t(". Like it? Save it below. Not keen? Roll again, or use “Previous look” to go back.")
                                : I18n.t("Builds a whole new look that is designed to work: a style, matching colours, and a wallpaper that suits it. Never touches input, keybinds or display scale.")
-                    ActionButton {
-                        primary: true
-                        text: Presets.rolling ? I18n.t("󰑓  Rolling…") : I18n.t("󰐱  Roll a random theme")
-                        onClicked: if (!Presets.rolling) Presets.random(themes.rollStyle, themes.rollColor)
-                    }
+                }
+                ActionButton {
+                    Layout.maximumWidth: parent.width
+                    primary: true
+                    text: Presets.rolling ? I18n.t("󰑓  Rolling…") : I18n.t("󰐱  Roll a random theme")
+                    onClicked: if (!Presets.rolling) Presets.random(themes.rollStyle, themes.rollColor)
                 }
                 SettingRow {
                     label: I18n.t("Style"); keywords: "random theme style glass neon soft minimal brutalist synth"

@@ -91,11 +91,30 @@ interface. Czech translations are in [Czech.js](config/quickshell/i18n/Czech.js)
 In **Settings → Themes → Theme other apps**, enable **Dark mode for Qt 6 apps** to select qt6ct's dark palette
 and give native KDE apps launched from Hyprland the Breeze Dark palette. Hyprland adds a separate KDE
 configuration directory, so the palette can be applied without editing the user's `kdeglobals`.
+The switch also selects an installed dark icon theme, preferring Papirus Dark. Turning it off restores
+the previous qt6ct icon theme. The Fedora installer includes `papirus-icon-theme-dark`.
 Log in again after updating and reopen apps after changing the setting. Apps with a separate theme or Flatpak
 apps may need their own settings. On Fedora the Breeze Dark scheme comes from `plasma-breeze-common`.
 
 **Super+E** opens Dolphin if it is installed and Thunar otherwise. On Fedora the installer adds Thunar
 only if Dolphin is unavailable.
+
+**Super+1 through Super+0** selects workspaces 1–10 using the physical number row above the
+letters, including on a Czech keyboard. Add **Shift** to move the active window.
+
+### Conky on Hyprland
+
+The Fedora 44 Conky build supports Wayland. In `~/.config/conky/conky.conf`, add or replace
+these settings inside `conky.config` to draw behind application windows and above the wallpaper:
+
+```lua
+out_to_x = false,
+out_to_wayland = true,
+```
+
+Keep your `alignment`, `gap_x` and `gap_y`, then restart Conky. You can use a separate file
+and pass it with `conky -c FILE` if you also use Conky under X11. For an XWayland Conky with
+`own_window_class = 'Conky'`, PaletteDesk provides a floating, pinned window rule.
 
 On Fedora, startup imports the Hyprland session environment into D-Bus and systemd before starting the two desktop
 portal backends and launching Quickshell. If either portal still reports a failure after login, inspect its journal:
