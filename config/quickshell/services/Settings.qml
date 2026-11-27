@@ -731,7 +731,7 @@ Singleton {
         { id: "terminal",      group: I18n.t("Apps"), label: I18n.t("Terminal"),                    def: "SUPER + RETURN",       lua: 'hl.dsp.exec_cmd("kitty")' },
         { id: "terminal2",     group: I18n.t("Apps"), label: I18n.t("Terminal (second key)"),       def: "SUPER + T",            lua: 'hl.dsp.exec_cmd("kitty")' },
         { id: "drawTerminal",  group: I18n.t("Apps"), label: I18n.t("Draw a terminal"),             def: "SUPER + SHIFT + RETURN", lua: 'hl.dsp.exec_cmd("qs ipc call termdraw arm")' },
-        { id: "files",         group: I18n.t("Apps"), label: I18n.t("File manager"),                def: "SUPER + E",            lua: 'hl.dsp.exec_cmd("thunar")' },
+        { id: "files",         group: I18n.t("Apps"), label: I18n.t("File manager"),                def: "SUPER + E",            lua: 'hl.dsp.exec_cmd([[bash "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/scripts/open-file-manager.sh"]])' },
         { id: "launcher",      group: I18n.t("Apps"), label: I18n.t("App launcher"),                def: "SUPER + SPACE",        lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
         { id: "launcher2",     group: I18n.t("Apps"), label: I18n.t("App launcher (second key)"),   def: "SUPER + D",            lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },
         { id: "launcher3",     group: I18n.t("Apps"), label: I18n.t("App launcher (third key)"),    def: "SUPER + R",            lua: 'hl.dsp.exec_cmd("qs ipc call launcher toggle")' },

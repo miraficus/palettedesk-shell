@@ -89,9 +89,13 @@ uses Czech when the system locale is Czech and English otherwise. The setting ap
 interface. Czech translations are in [Czech.js](config/quickshell/i18n/Czech.js).
 
 In **Settings → Themes → Theme other apps**, enable **Dark mode for Qt 6 apps** to select qt6ct's dark palette
-and use Breeze Dark in an installed native Dolphin. Turning it off restores the previous palette settings.
-Reopen apps to see the change. Other apps with their own colour scheme may need to be configured separately.
-On an existing Fedora installation, the Breeze Dark scheme is available in `plasma-breeze-common`.
+and give native KDE apps launched from Hyprland the Breeze Dark palette. Hyprland adds a separate KDE
+configuration directory, so the palette can be applied without editing the user's `kdeglobals`.
+Log in again after updating and reopen apps after changing the setting. Apps with a separate theme or Flatpak
+apps may need their own settings. On Fedora the Breeze Dark scheme comes from `plasma-breeze-common`.
+
+**Super+E** opens Dolphin if it is installed and Thunar otherwise. On Fedora the installer adds Thunar
+only if Dolphin is unavailable.
 
 On Fedora, startup imports the Hyprland session environment into D-Bus and systemd before starting the two desktop
 portal backends and launching Quickshell. If either portal still reports a failure after login, inspect its journal:

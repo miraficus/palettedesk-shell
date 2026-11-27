@@ -1182,7 +1182,7 @@ var messages = {
     "Volume, brightness and media keys": "Hlasitost, jas a mediální klávesy",
     "WEATHER": "POČASÍ",
     "Wallpaper": "Tapeta",
-    "Use a dark palette in Dolphin and apps that follow qt6ct. Reopen the apps to see the change.": "Použije tmavou paletu v Dolphinu a v aplikacích, které respektují qt6ct. Změna se projeví po novém spuštění aplikací.",
+    "Use a dark palette in native Qt 6 and KDE apps. Reopen the apps to see the change.": "Použije tmavou paletu v nativních aplikacích Qt 6 a KDE. Změna se projeví po novém spuštění aplikací.",
     "Wallpaper & Colors": "Tapety a barvy",
     "Wallpaper dark": "Tmavá tapeta",
     "Wallpaper effects": "Efekty tapety",

@@ -13,7 +13,6 @@ plasma-breeze-common
 adw-gtk3-theme
 gsettings-desktop-schemas
 kitty
-Thunar
 dbus-tools
 pipewire
 pipewire-pulseaudio

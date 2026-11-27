@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply and restore dark palettes for qt6ct and Dolphin."""
+"""Apply and restore dark palettes for qt6ct and KDE apps."""
 
 import argparse
 import fcntl
@@ -77,22 +77,42 @@ def plan_change(config, section, keys, saved, forced):
     return next_state, change
 
 
+def apply_kde_palette(config, breeze):
+    if breeze is None:
+        config.unlink(missing_ok=True)
+        return
+
+    # KConfig reads this file through Hyprland's XDG_CONFIG_DIRS. Lock only the
+    # colour groups so existing user colours cannot override the session palette.
+    lines = ["[UiSettings]\n", "ColorScheme=BreezeDark\n"]
+    copy_group = False
+    for line in breeze.read_text(encoding="utf-8").splitlines():
+        if line.startswith("["):
+            copy_group = line.startswith(("[Colors:", "[ColorEffects:"))
+            if copy_group:
+                lines.append(f"\n{line}[$i]\n")
+        elif copy_group and line and not line.startswith("#"):
+            lines.append(line + "\n")
+    config.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write(config, "".join(lines))
+
+
 def set_dark(enabled):
     home = Path.home()
     config_dir = Path(os.environ.get("XDG_CONFIG_HOME") or home / ".config")
     qt_config = (config_dir / "qt6ct/qt6ct.conf").resolve()
     dolphin_config = (config_dir / "dolphinrc").resolve()
     state = Path(os.environ.get("XDG_STATE_HOME") or home / ".local/state") / "rice/qt6ct-palette.json"
-    if not enabled and not state.is_file():
+    kde_config = state.parent / "kde-theme/kdeglobals"
+    if not enabled and not state.is_file() and not kde_config.is_file():
         return
     state.parent.mkdir(parents=True, exist_ok=True)
     with state.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         saved = json.loads(state.read_text(encoding="utf-8")) if state.is_file() else None
-        if not enabled and not saved:
-            return
         qt_forced = None
         dolphin_forced = None
+        breeze = None
         if enabled:
             data_dirs = (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
             share = [Path(d) for d in data_dirs if d]
@@ -102,10 +122,12 @@ def set_dark(enabled):
                 raise FileNotFoundError("qt6ct's darker.conf palette was not found")
             qt_forced = {"color_scheme_path": str(dark), "custom_palette": "true"}
             user_data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local/share")
-            if which("dolphin") and any(
-                (directory / "color-schemes/BreezeDark.colors").is_file()
+            schemes = (
+                directory / "color-schemes/BreezeDark.colors"
                 for directory in [user_data, *share]
-            ):
+            )
+            breeze = next((path for path in schemes if path.is_file()), None)
+            if breeze is not None and which("dolphin"):
                 dolphin_forced = {"ColorScheme": "BreezeDark"}
 
         qt_state, qt_change = plan_change(qt_config, "Appearance", PALETTE_KEYS, saved, qt_forced)
@@ -124,8 +146,9 @@ def set_dark(enabled):
             if change is not None:
                 change[0].parent.mkdir(parents=True, exist_ok=True)
                 write_palette(*change)
+        apply_kde_palette(kde_config, breeze)
         if not enabled:
-            state.unlink()
+            state.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "thunar"
+local fileManager = [[bash "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/scripts/open-file-manager.sh"]]
 local menu        = "qs ipc call launcher toggle"
 
 -- Colors generated from the wallpaper by matugen (see ~/.config/matugen)
@@ -75,6 +75,15 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")  -- Qt apps use the wallpaper palette
+-- Keep KDE colour overrides in this session, separate from the user's Plasma config.
+local stateHome = os.getenv("XDG_STATE_HOME")
+if not stateHome or stateHome == "" then stateHome = os.getenv("HOME") .. "/.local/state" end
+local configDirs = os.getenv("XDG_CONFIG_DIRS")
+if not configDirs or configDirs == "" then configDirs = "/etc/xdg" end
+local kdeThemeDir = stateHome .. "/rice/kde-theme"
+if not (":" .. configDirs .. ":"):find(":" .. kdeThemeDir .. ":", 1, true) then
+    hl.env("XDG_CONFIG_DIRS", kdeThemeDir .. ":" .. configDirs)
+end
 
 
 -----------------------

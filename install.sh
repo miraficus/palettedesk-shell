@@ -56,6 +56,9 @@ if [ "$PKGS" = 1 ] && [ -f /etc/fedora-release ]; then
     dnf_flags=()
     [ "$YES" = 0 ] || dnf_flags=(-y)
     mapfile -t fedora_packages < <(list "$SRC/packages/fedora.txt")
+    if ! command -v dolphin >/dev/null 2>&1; then
+      fedora_packages+=(Thunar)
+    fi
     fedora_upgrade=('qt6-*')
     for package in hyprland hyprland-guiutils hyprsunset xdg-desktop-portal-hyprland quickshell matugen; do
       if rpm -q "$package" >/dev/null 2>&1; then
